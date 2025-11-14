@@ -102,12 +102,11 @@
                     <li>Worked on 3D Reconstruction research based on <a href="https://bundlesdf.github.io/" class="no-style-link" target="_blank">BundleSDF</a>.</li>
                     <li>Built a custom dataset using an <a href="https://www.orbbec.com/products/tof-camera/femto-bolt/" class="no-style-link" target="_blank">Orbbec camera</a> and explored various approaches, such as inpainting-based preprocessing, to address occlusion issues in <a href="https://bundlesdf.github.io/" class="no-style-link" target="_blank">BundleSDF</a>.</li>
                     <li>Participated in follow-up research using a <a href="https://scalable-real2sim.github.io/" class="no-style-link" target="_blank">Real2Sim</a> pipeline, specifically incorporating the use of <a href="https://bundlesdf.github.io/" class="no-style-link" target="_blank">BundleSDF</a> for 3D mesh generation and physical parameter estimation to construct a digital twin.</li>
-                    <!-- <li>For detailed results, see the '<strong>Robust 3D Reconstruction Under Occlusion</strong>' entry in the Projects section.</li> -->
-                    <li>For detailed results, see the <a href="#projects" style="font-weight: bold;">'Robust 3D Reconstruction Under Occlusion' entry in the Projects section</a>.</li>
+                    <li>For detailed contents, see the <a href="#robust-3d-reconstruction" class="no-style-link" style="font-weight: bold;">'Robust 3D Reconstruction Under Occlusion' entry in the Projects section</a>.</li>
                 </ul>
             </div>
 
-            <h3>Research Intern</h3>
+            <!-- <h3>Research Intern</h3> -->
             <div class="experience-item">
                 <strong><a href="https://www.kist.re.kr/ko/research/advanced-materials-humanoidgreeting.do" class="no-style-link" target="_blank">Korea Institute of Science and Technology (KIST)</a></strong>
                 <p>Seoul, Korea (Sep 2025 - Present)</p>
@@ -188,23 +187,24 @@
                 <li>Tools Used: Python</li>
             </ul>
 
-            <h3>Robust 3D Reconstruction Under Occlusion<a href="https://drive.google.com/file/d/1tKahqzAg0L3LCpk8ioivsdGf4GoQ9_yg/view?usp=share_link" target="_blank" class="github-link" style="font-size: 20px; margin-left: 10px; font-weight: normal;"><i class="fas fa-file-alt"></i></a></h3>
-            <ul class="nested-list">
-                <li>Addressed a critical limitation of <a href="https://bundlesdf.github.io/" class="no-style-link" target="_blank">BundleSDF</a>, which struggled to restore missing geometry during 3D reconstruction under occlusion.</li>
-                <li>Actively explored various approaches to enhance reconstruction robustness:
-                    <ul style="list-style-type: circle; margin-left: 20px;">
-                        <li>Pre-processing: Applied <a href="https://github.com/geekyutao/Inpaint-Anything" class="no-style-link" target="_blank">Inpaint-Anything</a> techniques to predict and fill occluded regions in the input data.</li>
-                        <li>Training: Attempted to leverage category-level priors to guide the reconstruction of missing parts using <a href="https://yccyenchicheng.github.io/AutoSDF/" class="no-style-link" target="_blank">AutoSDF</a>.</li>
-                        <li>Post-processing: Integrated mesh filling or <a href="https://github.com/TencentARC/InstantMesh" class="no-style-link" target="_blank">InstantMesh</a> fusion to seamlessly complete the object surfaces.</li>
-                    </ul>
-                <li>Subsequently expanded the project to include physical parameter estimation, enabling the creation of accurate digital twins of grasped objects.</li>
-                    <ul style="list-style-type: circle; margin-left: 20px;">
-                        <li>Ensured generalizability by designing the system to rely only on data captured from the robot's gripper, making the solution robot-arm-agnostic.</li>
-                        <li>Collaborated with another undergraduate researcher who managed the hardware setup for dataset collection.</li>
-                    </ul>
-                <li>Tools Used: Python, ROS, Ubuntu</li>
-            </ul>
-
+            <div class="experience-item" id="robust-3d-reconstruction">
+                <h3>Robust 3D Reconstruction Under Occlusion<a href="https://drive.google.com/file/d/1tKahqzAg0L3LCpk8ioivsdGf4GoQ9_yg/view?usp=share_link" target="_blank" class="github-link" style="font-size: 20px; margin-left: 10px; font-weight: normal;"><i class="fas fa-file-alt"></i></a></h3>
+                <ul class="nested-list">
+                    <li>Addressed a critical limitation of <a href="https://bundlesdf.github.io/" class="no-style-link" target="_blank">BundleSDF</a>, which struggled to restore missing geometry during 3D reconstruction under occlusion.</li>
+                    <li>Actively explored various approaches to enhance reconstruction robustness:
+                        <ul style="list-style-type: circle; margin-left: 20px;">
+                            <li>Pre-processing: Applied <a href="https://github.com/geekyutao/Inpaint-Anything" class="no-style-link" target="_blank">Inpaint-Anything</a> techniques to predict and fill occluded regions in the input data.</li>
+                            <li>Training: Attempted to leverage category-level priors to guide the reconstruction of missing parts using <a href="https://yccyenchicheng.github.io/AutoSDF/" class="no-style-link" target="_blank">AutoSDF</a>.</li>
+                            <li>Post-processing: Integrated mesh filling or <a href="https://github.com/TencentARC/InstantMesh" class="no-style-link" target="_blank">InstantMesh</a> fusion to seamlessly complete the object surfaces.</li>
+                        </ul>
+                    <li>Subsequently expanded the project to include physical parameter estimation, enabling the creation of accurate digital twins of grasped objects.</li>
+                        <ul style="list-style-type: circle; margin-left: 20px;">
+                            <li>Ensured generalizability by designing the system to rely only on data captured from the robot's gripper, making the solution robot-arm-agnostic.</li>
+                            <li>Collaborated with another undergraduate researcher who managed the hardware setup for dataset collection.</li>
+                        </ul>
+                    <li>Tools Used: Python, ROS, Ubuntu</li>
+                </ul>
+            </div>
             </section>
 
         <section id="publications">
