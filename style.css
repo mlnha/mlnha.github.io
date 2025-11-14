@@ -73,7 +73,7 @@ nav a {
 }
 
 section {
-    padding: 6rem 2rem 2rem;
+    padding: 3.5rem 2rem 2rem;
     max-width: 900px;
     margin: auto;
     background-color: var(--color-white); /* 섹션 배경을 흰색으로 통일 */
@@ -93,14 +93,15 @@ h1 {
 h2 {
     color: var(--color-primary);
     text-align: center;
-    margin-bottom: 2.5rem; /* H2 아래 간격 확대 */
+    margin-top: 0;
+    margin-bottom: 2rem;
     border-bottom: 3px solid var(--color-light-gray);
     padding-bottom: 10px;
 }
 
 h3 {
     color: var(--color-secondary);
-    margin-top: 2rem; /* H3 위 간격 확대 */
+    margin-top: 1.5rem; /* H3 위 간격 확대 */
     margin-bottom: 0.8rem;
     font-size: 1.4rem; 
     border-bottom: 1px solid var(--color-light-gray); /* H3 아래 얇은 구분선 */
