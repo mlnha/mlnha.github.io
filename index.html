@@ -75,22 +75,16 @@
             <h2>Experience</h2>
             <h3>Undergraduate Researcher</h3>
 
+            <!-- <h3>Research Intern</h3> -->
             <div class="experience-item">
-                <strong>Hypermedia Lab, Korea University</strong>
-                <p>Seoul, Korea (Jan 2023 - Aug 2024)</p>
+                <strong><a href="https://www.kist.re.kr/ko/research/advanced-materials-humanoidgreeting.do" class="no-style-link" target="_blank">Korea Institute of Science and Technology (KIST)</a></strong>
+                <p>Seoul, Korea (Sep 2025 - Present)</p>
                 <ul class="nested-list">
-                    <li>Reviewed and summarized research papers on P vs. Np and contributed to writing a related paper.</li>
-                </ul>
-            </div>
-
-            <div class="experience-item">
-                <strong><a href="https://kuaicv.com" class="no-style-link" target="_blank">Computer Vision Lab, Korea University</a></strong>
-                <p>Seoul, Korea (Mar 2025 - Dec 2025)</p>
-                <ul class="nested-list">
-                    <li>Researched, analyzed, and summarized papers related to 3D Gaussian Splatting.</li>
-                    <li>Investigated recent advancements applicable to ongoing 3D research.</li>
-                    <li><a href="https://www.notion.so/Paper-Review-2ab96aaa2a70805bbe6ef1582fe10088?source=copy_link" target="_blank" style="font-weight: bold;">Reviewed Paper List <i class="fas fa-external-link-alt"></i></a></li>
-                    <li>Explored methods to enhance depth estimation performance and experimented with related implementations.</li>
+                    <li>Research intern at a Humanoid Research Center developing HCI (Human-Computer Interaction) and HRI (Human-Robot Interaction) technologies within Mixed Environments (VR, XR).</li>
+                    <li>Identified and summarized the latest technological trends in HCI, HRI, and spatial interaction (VR, AR, XR).</li>
+                    <li>Participated in the development of services focused on Human-Computer/Robot Interaction.</li>
+                    <li>Developed a 3D Undo Task interface within a virtual environment, conducted a comprehensive user study, and authored a research paper detailing the findings and system implementation.</li>
+                    <li>AI-driven robotic planning, with the goal of enabling robots to reason and generate task plans in a manner similar to human thinking.</li>
                 </ul>
             </div>
 
@@ -106,16 +100,22 @@
                 </ul>
             </div>
 
-            <!-- <h3>Research Intern</h3> -->
             <div class="experience-item">
-                <strong><a href="https://www.kist.re.kr/ko/research/advanced-materials-humanoidgreeting.do" class="no-style-link" target="_blank">Korea Institute of Science and Technology (KIST)</a></strong>
-                <p>Seoul, Korea (Sep 2025 - Present)</p>
+                <strong><a href="https://kuaicv.com" class="no-style-link" target="_blank">Computer Vision Lab, Korea University</a></strong>
+                <p>Seoul, Korea (Mar 2025 - Dec 2025)</p>
                 <ul class="nested-list">
-                    <li>Research intern at a Humanoid Research Center developing HCI (Human-Computer Interaction) and HRI (Human-Robot Interaction) technologies within Mixed Environments (VR, XR).</li>
-                    <li>Identified and summarized the latest technological trends in HCI, HRI, and spatial interaction (VR, AR, XR).</li>
-                    <li>Participated in the development of services focused on Human-Computer/Robot Interaction.</li>
-                    <li>Developed a 3D Undo Task interface within a virtual environment, conducted a comprehensive user study, and authored a research paper detailing the findings and system implementation.</li>
-                    <li>AI-driven robotic planning, with the goal of enabling robots to reason and generate task plans in a manner similar to human thinking.</li>
+                    <li>Researched, analyzed, and summarized papers related to 3D Gaussian Splatting.</li>
+                    <li>Investigated recent advancements applicable to ongoing 3D research.</li>
+                    <li><a href="https://www.notion.so/Paper-Review-2ab96aaa2a70805bbe6ef1582fe10088?source=copy_link" target="_blank" style="font-weight: bold;">Reviewed Paper List <i class="fas fa-external-link-alt"></i></a></li>
+                    <li>Explored methods to enhance depth estimation performance and experimented with related implementations.</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <strong>Hypermedia Lab, Korea University</strong>
+                <p>Seoul, Korea (Jan 2023 - Aug 2024)</p>
+                <ul class="nested-list">
+                    <li>Reviewed and summarized research papers on P vs. Np and contributed to writing a related paper.</li>
                 </ul>
             </div>
 
@@ -123,31 +123,45 @@
 
         <section id="projects">
             <h2>Projects</h2>
-            <h3>Korean Sign Language Translator <a href="https://github.com/mlnha/24-1-sign-language-translation" target="_blank" class="github-link"><i class="fab fa-github"></i></a></h3>
+            <div class="experience-item" id="robust-3d-reconstruction">
+                <!-- <h3>Robust 3D Reconstruction Under Occlusion<a href="https://drive.google.com/file/d/1tKahqzAg0L3LCpk8ioivsdGf4GoQ9_yg/view?usp=share_link" target="_blank" class="github-link" style="font-size: 20px; margin-left: 10px; font-weight: normal;"><i class="fas fa-file-alt"></i></a></h3> -->
+                <h3 style="display: flex; justify-content: space-between; align-items: center;">
+                    <span>Robust 3D Reconstruction Under Occlusion</span>
+                    <span style="font-size: 14px; font-weight: 300; color: gray;">Mar 2025 – Present</span>
+                </h3>
+                <ul class="nested-list">
+                    <li>Addressed a critical limitation of <a href="https://bundlesdf.github.io/" class="no-style-link" target="_blank">BundleSDF</a>, which struggled to restore missing geometry during 3D reconstruction under occlusion.</li>
+                    <li>Actively explored various approaches to enhance reconstruction robustness:
+                        <ul style="list-style-type: circle; margin-left: 20px;">
+                            <li>Pre-processing: Applied <a href="https://github.com/geekyutao/Inpaint-Anything" class="no-style-link" target="_blank">Inpaint-Anything</a> techniques to predict and fill occluded regions in the input data.</li>
+                            <li>Training: Attempted to leverage category-level priors to guide the reconstruction of missing parts using <a href="https://yccyenchicheng.github.io/AutoSDF/" class="no-style-link" target="_blank">AutoSDF</a>.</li>
+                            <li>Post-processing: Integrated mesh filling or <a href="https://github.com/TencentARC/InstantMesh" class="no-style-link" target="_blank">InstantMesh</a> fusion to seamlessly complete the object surfaces.</li>
+                        </ul>
+                    <li>Subsequently expanded the project to include physical parameter estimation, enabling the creation of accurate digital twins of grasped objects.</li>
+                        <ul style="list-style-type: circle; margin-left: 20px;">
+                            <li>Ensured generalizability by designing the system to rely only on data captured from the robot's gripper, making the solution robot-arm-agnostic.</li>
+                            <li>Collaborated with another undergraduate researcher who managed the hardware setup for dataset collection.</li>
+                        </ul>
+                    <li>Tools Used: Python, ROS, Ubuntu</li>
+                </ul>
+            </div>
+            
+            <!-- <h3>CUT3R-Based Surprise Measurement in General 3D World for Robotic System<a href="https://drive.google.com/file/d/1orC1em3BlsMNPx1EFL1eox05YLyWo62I/view?usp=share_link" target="_blank" class="github-link"><i class="fab fa-github"></i></a></h3> -->
+            <h3>CUT3R-Based Surprise Measurement in General 3D World for Robotic System<a href="https://drive.google.com/file/d/1orC1em3BlsMNPx1EFL1eox05YLyWo62I/view?usp=share_link" target="_blank" class="github-link" style="font-size: 20px; margin-left: 10px; font-weight: normal;"><i class="fas fa-file-alt"></i></a></h3>
             <ul class="nested-list">
-                <li>Developed a real-time Korean Sign Language translator using OpenCV and MediaPipe.</li>
-                <li>Preprocessed a sign language video dataset by extracting joint coordinates with MediaPipe and overlaying them on the videos.</li>
-                <li>Built and trained a <a href="https://github.com/rishikksh20/ViViT-pytorch" class="no-style-link" target="_blank">ViViT</a> for surprise measurement.</a>-based model for sign language translation.</li>
-                <li>Developed a dictionary-like module for storing word feature representations.</li>
-                <li>Tools Used: Python, PyTorch, Hugging Face</li>
+                <li>Team Project in UW Graduate Course (AI-Robotics), culminating in a Poster Presentation.</li>
+                <li>Researched and implemented <a href="https://cut3r.github.io/" class="no-style-link" target="_blank">CUT3R</a> for surprise measurement.</li>
+                <li>Collected and preprocessed real-world video datasets in static indoor and dynamic outdoor environments.</li>
+                <li>Integrated Vision-Language Models (VLMs) to annotate datasets, and attempted to develop a framework for more robust and stabilized surprise measurement.</li>
+                <li>Tools Used: Python</li>
             </ul>
 
-            <h3>Technical Science Expert Question and Answer Model Project</h3>
+            <h3>Vision-Based Interior Designer <a href="https://github.com/mlnha/Vision-Based-Interior-Designer" target="_blank" class="github-link"><i class="fab fa-github"></i></a></h3>
             <ul class="nested-list">
-                <li>Developed a question-answering model for technical science.</li>
-                <li>Preprocessed technical science document datasets into SQuAD format.</li>
-                <li>Implemented additional preprocessing steps such as removing HTML tags.</li>
-                <li>Developed evaluation metric code for F1 and EM scores.</li>
-                <li>Built various models including BERT, Longformer, and BART.</li>
-                <li>Conducted experiments comparing these models under multiple hypotheses.</li>
-                <li>Tools Used: Python, PyTorch, Hugging Face</li>
-            </ul>
-
-            <h3>FashionSBIR <a href="https://github.com/mlnha/FashionSBIR" target="_blank" class="github-link"><i class="fab fa-github"></i></a></h3>
-            <ul class="nested-list">
-                <li>Developed a fashion image retrieval system using FashionSBIR dataset.</li>
-                <li>Preprocessed the dataset, including the addition of Canny edge maps.</li>
-                <li>Trained models related to SBIR</li>
+                <li>Developed a vision-based interior designer.</li>
+                <li>Researched papers and code related to 3D reconstruction and similar projects.</li>
+                <li>Explored and implemented technologies such as <a href="https://dreamgaussian.github.io/" class="no-style-link" target="_blank">DreamGaussian</a> and <a href="https://nvlabs.github.io/instant-ngp/" class="no-style-link" target="_blank"><a href="https://github.com/rishikksh20/ViViT-pytorch" class="no-style-link" target="_blank">InstantNeRF</a>.</li>
+                <li>Generated depth maps using <a href="https://marigoldmonodepth.github.io/" class="no-style-link" target="_blank">Marigold</a> and created meshes from the depth maps.</li>
                 <li>Tools Used: Python</li>
             </ul>
 
@@ -168,44 +182,35 @@
                 <li>Tools Used: Python</li>
             </ul>
 
-            <h3>Vision-Based Interior Designer <a href="https://github.com/mlnha/Vision-Based-Interior-Designer" target="_blank" class="github-link"><i class="fab fa-github"></i></a></h3>
+            <h3>FashionSBIR <a href="https://github.com/mlnha/FashionSBIR" target="_blank" class="github-link"><i class="fab fa-github"></i></a></h3>
             <ul class="nested-list">
-                <li>Developed a vision-based interior designer.</li>
-                <li>Researched papers and code related to 3D reconstruction and similar projects.</li>
-                <li>Explored and implemented technologies such as <a href="https://dreamgaussian.github.io/" class="no-style-link" target="_blank">DreamGaussian</a> and <a href="https://nvlabs.github.io/instant-ngp/" class="no-style-link" target="_blank"><a href="https://github.com/rishikksh20/ViViT-pytorch" class="no-style-link" target="_blank">InstantNeRF</a>.</li>
-                <li>Generated depth maps using <a href="https://marigoldmonodepth.github.io/" class="no-style-link" target="_blank">Marigold</a> and created meshes from the depth maps.</li>
+                <li>Developed a fashion image retrieval system using FashionSBIR dataset.</li>
+                <li>Preprocessed the dataset, including the addition of Canny edge maps.</li>
+                <li>Trained models related to SBIR</li>
                 <li>Tools Used: Python</li>
             </ul>
 
-            <!-- <h3>CUT3R-Based Surprise Measurement in General 3D World for Robotic System<a href="https://drive.google.com/file/d/1orC1em3BlsMNPx1EFL1eox05YLyWo62I/view?usp=share_link" target="_blank" class="github-link"><i class="fab fa-github"></i></a></h3> -->
-            <h3>CUT3R-Based Surprise Measurement in General 3D World for Robotic System<a href="https://drive.google.com/file/d/1orC1em3BlsMNPx1EFL1eox05YLyWo62I/view?usp=share_link" target="_blank" class="github-link" style="font-size: 20px; margin-left: 10px; font-weight: normal;"><i class="fas fa-file-alt"></i></a></h3>
+            <h3>Technical Science Expert Question and Answer Model Project</h3>
             <ul class="nested-list">
-                <li>Team Project in UW Graduate Course (AI-Robotics), culminating in a Poster Presentation.</li>
-                <li>Researched and implemented <a href="https://cut3r.github.io/" class="no-style-link" target="_blank">CUT3R</a> for surprise measurement.</li>
-                <li>Collected and preprocessed real-world video datasets in static indoor and dynamic outdoor environments.</li>
-                <li>Integrated Vision-Language Models (VLMs) to annotate datasets, and attempted to develop a framework for more robust and stabilized surprise measurement.</li>
-                <li>Tools Used: Python</li>
+                <li>Developed a question-answering model for technical science.</li>
+                <li>Preprocessed technical science document datasets into SQuAD format.</li>
+                <li>Implemented additional preprocessing steps such as removing HTML tags.</li>
+                <li>Developed evaluation metric code for F1 and EM scores.</li>
+                <li>Built various models including BERT, Longformer, and BART.</li>
+                <li>Conducted experiments comparing these models under multiple hypotheses.</li>
+                <li>Tools Used: Python, PyTorch, Hugging Face</li>
             </ul>
 
-            <div class="experience-item" id="robust-3d-reconstruction">
-                <h3>Robust 3D Reconstruction Under Occlusion<a href="https://drive.google.com/file/d/1tKahqzAg0L3LCpk8ioivsdGf4GoQ9_yg/view?usp=share_link" target="_blank" class="github-link" style="font-size: 20px; margin-left: 10px; font-weight: normal;"><i class="fas fa-file-alt"></i></a></h3>
-                <ul class="nested-list">
-                    <li>Addressed a critical limitation of <a href="https://bundlesdf.github.io/" class="no-style-link" target="_blank">BundleSDF</a>, which struggled to restore missing geometry during 3D reconstruction under occlusion.</li>
-                    <li>Actively explored various approaches to enhance reconstruction robustness:
-                        <ul style="list-style-type: circle; margin-left: 20px;">
-                            <li>Pre-processing: Applied <a href="https://github.com/geekyutao/Inpaint-Anything" class="no-style-link" target="_blank">Inpaint-Anything</a> techniques to predict and fill occluded regions in the input data.</li>
-                            <li>Training: Attempted to leverage category-level priors to guide the reconstruction of missing parts using <a href="https://yccyenchicheng.github.io/AutoSDF/" class="no-style-link" target="_blank">AutoSDF</a>.</li>
-                            <li>Post-processing: Integrated mesh filling or <a href="https://github.com/TencentARC/InstantMesh" class="no-style-link" target="_blank">InstantMesh</a> fusion to seamlessly complete the object surfaces.</li>
-                        </ul>
-                    <li>Subsequently expanded the project to include physical parameter estimation, enabling the creation of accurate digital twins of grasped objects.</li>
-                        <ul style="list-style-type: circle; margin-left: 20px;">
-                            <li>Ensured generalizability by designing the system to rely only on data captured from the robot's gripper, making the solution robot-arm-agnostic.</li>
-                            <li>Collaborated with another undergraduate researcher who managed the hardware setup for dataset collection.</li>
-                        </ul>
-                    <li>Tools Used: Python, ROS, Ubuntu</li>
-                </ul>
-            </div>
-            </section>
+            <h3>Korean Sign Language Translator <a href="https://github.com/mlnha/24-1-sign-language-translation" target="_blank" class="github-link"><i class="fab fa-github"></i></a></h3>
+            <ul class="nested-list">
+                <li>Developed a real-time Korean Sign Language translator using OpenCV and MediaPipe.</li>
+                <li>Preprocessed a sign language video dataset by extracting joint coordinates with MediaPipe and overlaying them on the videos.</li>
+                <li>Built and trained a <a href="https://github.com/rishikksh20/ViViT-pytorch" class="no-style-link" target="_blank">ViViT</a> for surprise measurement.</a>-based model for sign language translation.</li>
+                <li>Developed a dictionary-like module for storing word feature representations.</li>
+                <li>Tools Used: Python, PyTorch, Hugging Face</li>
+            </ul>
+
+        </section>
 
         <section id="publications">
             <h2>Publications</h2>
