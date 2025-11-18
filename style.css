@@ -180,7 +180,3 @@ footer {
     color: var(--color-white);
     margin-top: 3rem;
 }
-
-#projects .experience-item {
-    scroll-margin-top: 100px;
-}
