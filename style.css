@@ -73,7 +73,7 @@ nav a {
 
 section {
     padding: 2.5rem 2rem 2rem;
-    max-width: 1500px;
+    max-width: 900px;
     margin: auto;
     background-color: var(--color-white); /* 섹션 배경을 흰색으로 통일 */
     border-radius: 8px;
@@ -124,7 +124,7 @@ h3 {
 #hero {
     padding-top: 150px;
     text-align: center;
-    background-color: transparent; /* 헤로 섹션은 배경 없음 */
+    background-color: transparent;
     box-shadow: none;
     margin-top: 0;
 }
