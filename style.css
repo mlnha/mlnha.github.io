@@ -152,7 +152,7 @@ h3 {
 /* List Styles */
 .nested-list {
     list-style: disc; /* 점 리스트 스타일 명확화 */
-    margin-top: 5px;
+    margin-top: 8px;
 }
 
 .nested-list li {
