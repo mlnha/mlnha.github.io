@@ -179,3 +179,28 @@ footer {
     color: var(--color-white);
     margin-top: 3rem;
 }
+
+
+/* contact-info 내부의 모든 <a> 태그에 공통 스타일 적용 (기존 스타일 가정) */
+.contact-info a {
+    color: #4CAF50; /* 예시 색상. 기존 아이콘 색상에 맞춰주세요. */
+    font-size: 2em; /* 예시 크기 */
+    margin: 0 10px;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.contact-info .cv-link {
+    font-size: 1.5em; 
+    font-weight: bold;
+    padding: 5px 10px; 
+    border: 2px solid currentColor; 
+    border-radius: 5px;
+    display: inline-block; 
+    line-height: 1; 
+    color: #0297ae;
+}
+
+.contact-info a:hover {
+    color: #01798b;
+}
