@@ -181,10 +181,9 @@ footer {
 }
 
 
-/* contact-info 내부의 모든 <a> 태그에 공통 스타일 적용 (기존 스타일 가정) */
 .contact-info a {
-    color: #4CAF50; /* 예시 색상. 기존 아이콘 색상에 맞춰주세요. */
-    font-size: 2em; /* 예시 크기 */
+    color: #4CAF50; 
+    font-size: 2em; 
     margin: 0 10px;
     text-decoration: none;
     transition: color 0.3s;
