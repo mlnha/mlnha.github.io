@@ -153,18 +153,18 @@
                     </a>
                 </div>
                 <ul class="nested-list">
-                    <li>Conducted research at the intersection of 3D vision and robotics, focusing on occlusion-robust object reconstruction for manipulation.</li>
+                    <li>Conducted research at the intersection of 3D vision and robotics, focusing on occlusion-robust object reconstruction for robotic manipulation.</li>
                     <li>Reviewed 3D Reconstruction literature and analyzed recent research trends.</li>
                     <li>
-                        Worked on 3D Reconstruction research based on <a href="https://bundlesdf.github.io/" class="no-style-link" target="_blank">BundleSDF</a> by developing solutions to overcome the inherent challenge of missing geometry due to occlusion.
-                        <a href="https://drive.google.com/file/d/1AcJlYAHANUmzUBqm38_P5CNzS7Uzu-Iy/view?usp=share_link" target="_blank" style="text-decoration: none; color: inherit; margin-left: 4px;" title="View Document">
+                        Investigated failure cases of <a href="https://bundlesdf.github.io/" class="no-style-link" target="_blank">BundleSDF</a> under hand-object occlusion and implemented reconstruction improvements across pre-processing and post-processing stages.
+                        <!-- <a href="https://drive.google.com/file/d/1AcJlYAHANUmzUBqm38_P5CNzS7Uzu-Iy/view?usp=share_link" target="_blank" style="text-decoration: none; color: inherit; margin-left: 4px;" title="View Document">
                         <i class="fas fa-file-alt"></i>
                         </a>
                         <ul style="list-style-type: circle; margin-left: 20px; margin-top: 5px;">
                             <li>Pre-processing: Utilized image inpainting.</li>
                             <li>Training: Attempted to leverage category-level priors.</li>
                             <li>Post-processing: Integrated mesh filling or InstantMesh fusion.</li>
-                        </ul>
+                        </ul> -->
                     </li>
                     <li>Built a custom RGB-D dataset using an <a href="https://www.orbbec.com/products/tof-camera/femto-bolt/" class="no-style-link" target="_blank">Orbbec camera</a> to evaluate reconstruction performance under real interaction scenarios.</li>
                     <li>Extended the project into a <a href="https://scalable-real2sim.github.io/" class="no-style-link" target="_blank">Real2Sim</a> pipeline by integrating 3D mesh generation with physical parameter estimation (mass, center of mass, inertia), enabling the construction of simulation-ready digital twins.</li>
@@ -223,30 +223,33 @@
                 📍 : selected projects
             </p>
             <div class="experience-item" id="robust-3d-reconstruction">
-                <!-- <h3 style="position: relative;">
-                    Robust 3D Reconstruction Under Occlusion
+                <h3 style="position: relative;">
+                    📍 A Portable System for 3D Reconstruction and Physical Parameter Estimation of Grasped Objects
                     <a href="https://drive.google.com/file/d/1tKahqzAg0L3LCpk8ioivsdGf4GoQ9_yg/view?usp=share_link" target="_blank" class="github-link" style="position: absolute; right: 0; top: 0; font-size: 20px; font-weight: normal;">
                         <i class="fas fa-file-alt"></i>
                     </a>
-                    <span style="display: block; font-size: 14px; font-weight: 300; color: gray; margin-top: 2px;">Mar 2025 – Present</span>
+                    <span style="display: block; font-size: 14px; font-weight: 300; color: gray; margin-top: 2px;">Mar 2025 – Jan 2026</span>
                 </h3>
                 <ul class="nested-list">
                     <li>Undergraduate Research/Projects at the UW Personal Robotics Lab</li>
-                    <li>Addressed a critical limitation of <a href="https://bundlesdf.github.io/" class="no-style-link" target="_blank">BundleSDF</a>, which struggled to restore missing geometry during 3D reconstruction under occlusion.</li>
-                    <li>Actively explored various approaches to enhance reconstruction robustness:
+                    <li>Investigated structural reconstruction failures in <a href="https://bundlesdf.github.io/" class="no-style-link" target="_blank">BundleSDF</a>, which struggled to restore missing geometry during 3D reconstruction under occlusion.</li>
+                    <li>Designed a layered mitigation strategy spanning pre-processing, model-level exploration, and post-processing refinement.
                         <ul style="list-style-type: circle; margin-left: 20px;">
-                            <li>Pre-processing: Applied <a href="https://github.com/geekyutao/Inpaint-Anything" class="no-style-link" target="_blank">Inpaint-Anything</a> techniques to predict and fill occluded regions in the input data.</li>
-                            <li>Training: Attempted to leverage category-level priors to guide the reconstruction of missing parts using <a href="https://yccyenchicheng.github.io/AutoSDF/" class="no-style-link" target="_blank">AutoSDF</a>.</li>
+                            <li>Pre-processing: Applied <a href="https://github.com/geekyutao/Inpaint-Anything" class="no-style-link" target="_blank">Inpaint-Anything</a> to reduce occlusion-induced missing geometry prior to reconstruction.</li>
+                            <li>Model-level: Attempted to leverage category-level priors to guide the reconstruction of missing parts using <a href="https://yccyenchicheng.github.io/AutoSDF/" class="no-style-link" target="_blank">AutoSDF</a>.</li>
                             <li>Post-processing: Integrated mesh filling or <a href="https://github.com/TencentARC/InstantMesh" class="no-style-link" target="_blank">InstantMesh</a> fusion to seamlessly complete the object surfaces.</li>
                         </ul>
-                    <li>Subsequently expanded the project to include physical parameter estimation, enabling the creation of accurate digital twins of grasped objects.</li>
+                    </li>
+                    <li>Constructed a custom RGB-D dataset using an Orbbec camera to evaluate reconstruction performance under real interaction scenarios.</li>
+                    <li>Extended the reconstruction pipeline into a Real2Sim framework by estimating physical parameters (mass, center of mass, inertia) and constructing simulation-ready digital twins.</li>
                         <ul style="list-style-type: circle; margin-left: 20px;">
                             <li>Ensured generalizability by designing the system to rely only on data captured from the robot's gripper, making the solution robot-arm-agnostic.</li>
                             <li>Collaborated with another undergraduate researcher who managed the hardware setup for dataset collection.</li>
                         </ul>
+                    <li>Highlighted the limitations of purely geometric reconstruction and emphasized the integration of perception and dynamics for embodied world modeling.</li>
                     <li>Tools Used: Python, ROS, Ubuntu</li>
                 </ul>
-            </div> -->
+            </div>
             
             <h3 style="position: relative;">
                 📍 CUT3R-Based Surprise Measurement <br>      in General 3D World for Robotic System
@@ -272,7 +275,7 @@
 
             <!-- <h3>Vision-Based Interior Designer <a href="https://github.com/mlnha/Vision-Based-Interior-Designer" target="_blank" class="github-link"><i class="fab fa-github"></i></a></h3> -->
             <h3 style="position: relative;">
-                📍 Vision-Based Interior Designer
+                Vision-Based Interior Designer
                 <a href="https://github.com/mlnha/Vision-Based-Interior-Designer" target="_blank" class="github-link" style="position: absolute; right: 0; top: 0; font-size: 20px; font-weight: normal;">
                     <i class="fab fa-github"></i>
                 </a>
@@ -317,7 +320,7 @@
             </ul>
 
             <h3 style="position: relative;">
-                📍 Sketch-based Fashion Item Retrieval system (FashionSBIR)
+                Sketch-based Fashion Item Retrieval system (FashionSBIR)
                 <a href="https://github.com/mlnha/FashionSBIR" target="_blank" class="github-link" style="position: absolute; right: 0; top: 0; font-size: 20px; font-weight: normal;">
                     <i class="fab fa-github"></i>
                 </a>
@@ -343,7 +346,7 @@
             </ul>
 
             <h3 style="position: relative;">
-                📍 Korean Sign Language Translator
+                Korean Sign Language Translator
                 <a href="https://github.com/mlnha/24-1-sign-language-translation" target="_blank" class="github-link" style="position: absolute; right: 0; top: 0; font-size: 20px; font-weight: normal;">
                     <i class="fab fa-github"></i>
                 </a>
