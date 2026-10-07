@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minha Lee — v06</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1b1f24; --muted:#5b6470; --faint:#8a929c; --rule:#e3e6ea; --bg:#fff; --accent:#0f5fa8;
+  --mono:"IBM Plex Mono",ui-monospace,monospace; --sans:"IBM Plex Sans",system-ui,sans-serif;
+  --gutter:150px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);font-size:14.5px;line-height:1.5}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.page{max-width:860px;margin:0 auto;padding:40px 24px 60px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:12px}
+.id{display:flex;align-items:center;gap:14px}
+.avatar{width:56px;height:56px;border-radius:4px;background:#eef1f4;border:1px solid var(--rule);display:grid;place-items:center;font-family:var(--mono);font-weight:500;color:var(--muted);flex-shrink:0}
+h1{font-size:28px;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.tag{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:4px}
+.links{font-family:var(--mono);font-size:12.5px;display:flex;gap:14px;flex-wrap:wrap}
+section{margin-top:26px}
+h2{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--rule);padding-bottom:4px;margin-bottom:10px}
+.row{display:grid;grid-template-columns:var(--gutter) 1fr;gap:0 18px;padding:5px 0}
+.d{font-family:var(--mono);font-size:12px;color:var(--faint);padding-top:2px}
+.t{font-weight:600}
+.s{color:var(--muted)}
+.c ul{margin:3px 0 0 16px}
+.c li{margin:1px 0}
+.bio{margin-bottom:6px}
+.kw{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.lk a{font-family:var(--mono);font-size:12px;margin-right:8px}
+.lk a::before{content:"["}.lk a::after{content:"]"}
+.sel{font-family:var(--mono);font-size:10.5px;color:#fff;background:var(--accent);padding:0 5px;border-radius:2px;margin-right:6px;vertical-align:1px}
+footer{margin-top:40px;font-family:var(--mono);font-size:11.5px;color:var(--faint);border-top:1px solid var(--rule);padding-top:10px}
+@media(max-width:600px){
+  .row{grid-template-columns:1fr}
+  .d{padding:0}
+  header{align-items:flex-start}
+}
+@media print{
+  body{font-size:10.5pt}
+  .page{padding:0;max-width:none}
+  a{color:var(--ink)}
+  section{break-inside:auto}
+  .row{break-inside:avoid}
+  footer{display:none}
+}
+</style>
+</head>
+<body>
+<div class="page" id="app"></div>
+<script src="data.js"></script>
+<script>
+const C = window.CV;
+const row = (d, html) => `<div class="row"><div class="d">${d || ""}</div><div class="c">${html}</div></div>`;
+const sec = (title, body) => `<section><h2>${title}</h2>${body}</section>`;
+const pub = (p) => row(p.year, `<div class="t">${p.title}</div><div>${p.authors}</div><div class="s"><i>${p.venueFull}</i>${p.note ? " · " + p.note : ""}</div><div class="lk">${linksHTML(p.links)}</div>`);
+
+document.getElementById("app").innerHTML = `
+<header>
+  <div class="id">${avatarHTML()}<div><h1>${C.name}</h1><div class="tag">${C.tagline}</div></div></div>
+  <div class="links">
+    <a href="${C.links.email}">${C.email}</a>
+    <a href="${C.links.github}">GitHub</a>
+    <a href="${C.links.linkedin}">LinkedIn</a>
+    <a href="${C.links.cv}">CV.pdf</a>
+  </div>
+</header>
+${sec("Profile", row("", `<p class="bio">${C.bio}</p><p class="bio">${C.current}</p><div class="kw">${C.keywords.join(" / ")}</div>`))}
+${sec("Research Interests", C.interests.map(i => row("", `<span class="t">${i.title}.</span> <span class="s">${i.desc}</span>`)).join(""))}
+${sec("News", C.news.map(n => row(n.date, n.text)).join(""))}
+${sec("Publications", C.publications.map(pub).join(""))}
+${sec("Presentations", C.presentations.map(pub).join(""))}
+${sec("Education", C.education.map(e => row(e.date, `<div><a class="t" href="${e.url}">${e.school}</a> — ${e.degree}</div><div class="s">${e.detail}</div>`)).join(""))}
+${sec("Research Experience", C.experience.map(x => row(x.date.replace(", ", "<br>"), `
+  <div><span class="t">${x.url ? `<a href="${x.url}">${x.lab}, ${x.org}</a>` : `${x.lab}, ${x.org}`}</span> — ${x.role}</div>
+  <div class="s">${x.place} · Advisor: ${x.advisor}</div>
+  <ul>${x.bullets.map(b => `<li>${b}</li>`).join("")}</ul>`)).join(""))}
+${sec("Projects", C.projects.map(p => row(p.date, `
+  <div class="t">${p.selected ? '<span class="sel">SELECTED</span>' : ""}${p.title}</div>
+  <div class="s">${p.context} — ${p.desc}</div>
+  <div class="lk">${linksHTML(p.links)}</div>`)).join(""))}
+${sec("Skills", C.skills.map(s => row(s.k, s.v)).join(""))}
+${sec("Activities", C.activities.map(a => row(a.date, `<a class="t" href="${a.url}">${a.name}</a> <span class="s">— ${a.desc}</span>`)).join(""))}
+<footer>Last updated ${C.updated}</footer>`;
+</script>
+</body>
+</html>

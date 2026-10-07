@@ -1,0 +1,142 @@
+// Shared content for all layout drafts. Each vNN.html renders this with its own template.
+window.CV = {
+  name: "Minha Lee",
+  nameKo: "이민하",
+  tagline: "Computer Vision · 3D Vision · Robotics",
+  email: "minha0324@korea.ac.kr",
+  links: {
+    email: "mailto:minha0324@korea.ac.kr",
+    github: "https://github.com/mlnha",
+    linkedin: "http://linkedin.com/in/minha-lee-b2a594366",
+    cv: "https://drive.google.com/file/d/1p2GqxevcqCzbBYOePVGDgHLoIaqE5nhd/view?usp=drivesdk",
+  },
+  // HTML allowed
+  bio: `I'm a researcher interested in computer vision and robotics, especially <b>3D vision</b> and <b>world models</b>.
+    I aim to recover 3D geometry robustly under occlusion and noise, build object- and scene-level world models on top of it that let robots predict, simulate, and plan,
+    and use those models to generate training data for robotics.
+    I hold a B.S. in <a href="https://cs.korea.ac.kr/cs/index.do">Computer Science and Engineering</a> from <a href="https://www.korea.ac.kr/sites/ko/index.do">Korea University</a>.
+    I have conducted research in computer vision and robotics at <a href="https://www.korea.ac.kr/sites/ko/index.do">Korea University</a>,
+    the <a href="https://www.washington.edu/">University of Washington</a>, <a href="https://www.kist.re.kr/">KIST</a>,
+    and <a href="https://alinlab.kaist.ac.kr/index.html">KAIST</a>.`,
+  current: `Currently, I am an M.S. student at <a href="https://alinlab.kaist.ac.kr/index.html">KAIST ALIN Lab</a>, advised by Prof. Jinwoo Shin.`,
+  keywords: ["Computer Vision", "3D Vision", "Robotics", "World Model", "Deep Learning"],
+  interests: [
+    { title: "Robust 3D Reconstruction", desc: "Methods that maintain reconstruction quality under occlusion, noise, and incomplete observations." },
+    { title: "World Model Construction", desc: "Object-centric and scene-level world models from accurate 3D reconstructions, enabling robots to understand, predict, simulate, and plan." },
+    { title: "Automated Data Generation for Robotics", desc: "World-model-based simulation to generate high-quality training data, reducing reliance on costly real-world experiments." },
+  ],
+  news: [
+    { date: "Sep 2026", text: `Started my M.S. at <a href="https://alinlab.kaist.ac.kr/index.html">KAIST ALIN Lab</a>, advised by Prof. Jinwoo Shin.` },
+    { date: "Mar 2026", text: `Joined <a href="https://alinlab.kaist.ac.kr/index.html">KAIST ALIN Lab</a> as a research intern.` },
+    { date: "Feb 2026", text: `Graduated from Korea University (B.S. in CSE).` },
+    { date: "Dec 2025", text: `Paper on context-aware undo in physics-based VR accepted to <b>HCII 2026 (VAMR)</b>.` },
+    { date: "Sep 2025", text: `Joined the Humanoid Research Center at <a href="https://www.kist.re.kr/">KIST</a>.` },
+    { date: "Mar 2025", text: `Started exchange at UW and joined the <a href="https://personalrobotics.cs.washington.edu">Personal Robotics Lab</a>.` },
+  ],
+  publications: [
+    {
+      authors: "Jonghoon Lee*, Seong Hyeon Park*, Byungwoo Jeon, <b>Minha Lee</b>, Jinwoo Shin",
+      title: "Pose6DAug: Physically Plausible Multi-View Object Swapping for Robot Data Augmentation",
+      venue: "NeurIPS 2026",
+      venueFull: "Conference on Neural Information Processing Systems (NeurIPS), 2026",
+      year: 2026,
+      note: "*Equal contribution",
+      links: [{ label: "arXiv", url: "https://arxiv.org/abs/2606.20118" }],
+    },
+    {
+      authors: "<b>Minha Lee</b>, Jung-Min Park, Sang-Yup Han",
+      title: "Toward Context-Aware and Causally Coherent Undo in Physics-based Virtual Reality",
+      venue: "HCII 2026 (VAMR)",
+      venueFull: "Proceedings of HCI International 2026 – Virtual, Augmented and Mixed Reality (VAMR 2026), Springer",
+      year: 2026,
+      links: [{ label: "Paper", url: "https://link.springer.com/chapter/10.1007/978-3-032-31424-6_14" }],
+    },
+  ],
+  presentations: [
+    {
+      authors: "<b>Minha Lee</b>, Soyeon Jeong, Seongbin Park",
+      title: "On hypotheses under which P = NP",
+      venue: "CiE 2023",
+      venueFull: "Informal Presentation at Computability in Europe 2023, July 24–28, 2023",
+      year: 2023,
+      links: [{ label: "Link", url: "https://www.viam.science.tsu.ge/cie2023/" }],
+    },
+  ],
+  education: [
+    { school: "KAIST AI", url: "https://gsai.kaist.ac.kr/", degree: "M.S. student", date: "Sep 2026 – Present",
+      detail: `<a href="https://alinlab.kaist.ac.kr/index.html">ALIN Lab</a> · Advisor: Prof. Jinwoo Shin` },
+    { school: "Korea University", url: "https://www.korea.ac.kr/sites/ko/index.do", degree: "B.S. in Computer Science and Engineering", date: "Mar 2022 – Feb 2026",
+      detail: `` },
+    { school: "University of Washington", url: "https://www.washington.edu/", degree: "Exchange Student, Computer Science and Engineering", date: "Mar 2025 – Jun 2025",
+      detail: `Autonomous Robotics, AI-Robotics, Robotics Colloquium` },
+  ],
+  experience: [
+    { org: "KAIST", lab: "ALIN Lab", url: "https://alinlab.kaist.ac.kr/index.html", role: "Research Intern", place: "Seoul, Korea", date: "Mar 2026 – Aug 2026",
+      advisor: "Prof. Jinwoo Shin",
+      bullets: ["Researched multi-view image-to-3D mesh reconstruction for robust 3D environment understanding.",
+                "Experimented with reconstruction models to identify limitations and explore improvements."] },
+    { org: "KIST", lab: "Humanoid Research Center", url: "https://www.kist.re.kr/ko/research/advanced-materials-humanoidgreeting.do", role: "Research Intern", place: "Seoul, Korea", date: "Sep 2025 – Dec 2025, Mar 2026 – Aug 2026",
+      advisor: "Dr. Jung-Min Park",
+      bullets: ["Developed a context-aware 3D Undo System for physics-based VR (action- and object-based restoration), validated by user studies; paper accepted to HCII 2026.",
+                "HCI/HRI technologies in mixed environments (VR, XR); AI-driven robotic task planning.",
+                "Built a ROS + Unity + DB robotics system for valve manipulation in simulation, toward real-robot deployment."] },
+    { org: "University of Washington", lab: "Personal Robotics Lab", url: "https://personalrobotics.cs.washington.edu", role: "Undergraduate Researcher", place: "Seattle, WA", date: "Mar 2025 – Jan 2026",
+      advisor: `Prof. <a href="https://goodrobot.ai">Siddhartha Srinivasa</a>`,
+      bullets: ["Occlusion-robust object reconstruction for robotic manipulation; improved BundleSDF under hand-object occlusion.",
+                "Built a custom RGB-D dataset (Orbbec) and extended the pipeline into Real2Sim with physical parameter estimation."] },
+    { org: "Korea University", lab: "Computer Vision Lab", url: "https://kuaicv.com", role: "Undergraduate Researcher", place: "Seoul, Korea", date: "Jul 2024 – Dec 2024",
+      advisor: "Prof. Sangpil Kim",
+      bullets: ["Identified depth fidelity as the bottleneck of feed-forward 3DGS (pixelSplat); used Marigold/EVP depth to improve geometry."] },
+    { org: "Korea University", lab: "Hypermedia Lab", url: "", role: "Undergraduate Researcher", place: "Seoul, Korea", date: "Jan 2023 – Jul 2024",
+      advisor: "Prof. Seongbin Park",
+      bullets: ["Reviewed research on P vs. NP and contributed to a related paper."] },
+  ],
+  projects: [
+    { title: "A Portable System for 3D Reconstruction and Physical Parameter Estimation of Grasped Objects", date: "Mar 2025 – Jan 2026", selected: true,
+      context: "UW Personal Robotics Lab",
+      desc: "Layered mitigation of BundleSDF failures under occlusion (inpainting, category priors, mesh completion), extended to a robot-arm-agnostic Real2Sim pipeline producing simulation-ready digital twins.",
+      tags: ["3D Recon", "Real2Sim", "ROS"], links: [{ label: "Report", url: "https://drive.google.com/file/d/1AcJlYAHANUmzUBqm38_P5CNzS7Uzu-Iy/view?usp=share_link" }] },
+    { title: "CUT3R-Based Surprise Measurement in General 3D World for Robotic Systems", date: "Apr 2025 – Jun 2025", selected: true,
+      context: "UW AI-Robotics course · poster",
+      desc: "Quantified surprise from changes in CUT3R's persistent state (L∞ + EMA adaptive threshold); detected six key events on driving data. Extended with VLM-based annotation.",
+      tags: ["CUT3R", "World Model"], links: [{ label: "Poster", url: "https://drive.google.com/file/d/1ESugcYEDNkqD54L0XWSwK0RDFc5sPoZV/view?usp=share_link" },
+        { label: "Notes", url: "https://www.notion.so/VLM-Augmented-Cognitive-Surprise-Measurement-in-3D-Environments-Addressing-the-Ground-Truth-Challen-2b496aaa2a708040b3f5c1cd92f476ba?source=copy_link" }] },
+    { title: "Vision-Based Interior Designer", date: "Dec 2024 – Feb 2025", context: "AIKU",
+      desc: "DreamGaussian, Instant-NGP, Marigold depth → mesh; GAN-based restyling of multi-view captures before 3D reconstruction.",
+      tags: ["3DGS", "NeRF"], links: [{ label: "Code", url: "https://github.com/mlnha/Vision-Based-Interior-Designer" }] },
+    { title: "Predictive Modelling for Online Ad Click Behaviour", date: "Dec 2024 – Jan 2025", context: "ML course",
+      desc: "Logistic regression, decision trees and random forests on one-hot encoded ad data.",
+      tags: ["ML"], links: [{ label: "Code", url: "https://github.com/mlnha/IWC426-Prediction-Model-Project.git" }] },
+    { title: "Cafe Recommendation System", date: "Sep 2024 – Dec 2024", context: "AIKU",
+      desc: "Crawled cafe reviews/images; image classifier + prompt engineering for recommendation.",
+      tags: ["Vision", "LLM"], links: [{ label: "Code", url: "https://github.com/mlnha/24-2-cafe-rec" }] },
+    { title: "Sketch-based Fashion Item Retrieval (FashionSBIR)", date: "Jun 2024 – Aug 2024", context: "AIKU",
+      desc: "CLIP image/sketch/text embeddings with contrastive metric learning.",
+      tags: ["CLIP"], links: [{ label: "Code", url: "https://github.com/mlnha/FashionSBIR" }] },
+    { title: "Technical Science Expert QA Model", date: "Mar 2024 – May 2024", context: "NLP course",
+      desc: "BERT / Longformer / BART QA on domain documents converted to SQuAD format.",
+      tags: ["NLP"], links: [] },
+    { title: "Korean Sign Language Translator", date: "Mar 2024 – Jun 2024", context: "CV course",
+      desc: "ViViT-based real-time translator with MediaPipe pose overlays; 87.0% top-1 on validation.",
+      tags: ["Video", "ViViT"], links: [{ label: "Code", url: "https://github.com/mlnha/24-1-sign-language-translation" }] },
+  ],
+  skills: [
+    { k: "Languages", v: "Python, C, C++, SQL, HTML" },
+    { k: "Frameworks", v: "PyTorch, TensorFlow, OpenCV, NumPy, SciPy, ROS" },
+    { k: "Tools", v: "Git, Linux, Unity, Hugging Face, Jupyter" },
+    { k: "English", v: `TOEFL iBT 105 (Mar 2025) <a href="https://drive.google.com/file/d/14qUFpnN5Si8Z-JDjlLA5oifSjjT-lRVw/view?usp=share_link">[score]</a>` },
+  ],
+  activities: [
+    { name: "AIKU", desc: "Deep Learning Society, Korea University", date: "Dec 2023 – Feb 2025", url: "https://aiku.notion.site/" },
+    { name: "KWEB", desc: "Web Development Club, Korea University", date: "Mar 2023 – Feb 2024", url: "https://kwebofficial.com/" },
+    { name: "KUCC", desc: "Computer Club, Korea University", date: "Sep 2022 – Mar 2023", url: "https://kucc.co.kr/" },
+  ],
+  updated: "October 2026",
+};
+
+// Tiny helpers shared by drafts
+window.h = (s) => s;
+window.linksHTML = (links, cls = "") =>
+  (links || []).map((l) => `<a class="${cls}" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join(" ");
+// Placeholder portrait: swap `photo.jpg` in later
+window.avatarHTML = (cls = "avatar") => `<div class="${cls}" aria-label="photo placeholder">ML</div>`;

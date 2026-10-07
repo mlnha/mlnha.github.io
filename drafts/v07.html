@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minha Lee — v07</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d1117; --panel:#161b22; --line:#30363d; --fg:#d7dde4; --muted:#8b949e;
+  --green:#7ee787; --cyan:#79c0ff; --yellow:#e3b341; --pink:#ff7b72;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--fg);font-family:var(--mono);font-size:14px;line-height:1.65}
+a{color:var(--cyan);text-decoration:none;border-bottom:1px dotted rgba(121,192,255,.4)}
+a:hover{color:var(--green);border-bottom-color:var(--green)}
+b{color:#fff}
+.wrap{max-width:860px;margin:0 auto;padding:28px 18px 60px}
+.bar{display:flex;gap:7px;align-items:center;background:var(--panel);border:1px solid var(--line);border-bottom:none;border-radius:10px 10px 0 0;padding:10px 14px}
+.bar i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.bar span{margin-left:10px;color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.term{border:1px solid var(--line);border-radius:0 0 10px 10px;padding:28px 26px;background:linear-gradient(180deg,#0f141b,var(--bg))}
+.hero{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.avatar{width:84px;height:84px;border-radius:8px;border:1px solid var(--green);color:var(--green);display:grid;place-items:center;font-size:26px;font-weight:700;background:repeating-linear-gradient(0deg,rgba(126,231,135,.06) 0 2px,transparent 2px 4px);flex-shrink:0}
+.prompt{color:var(--green)}
+.prompt .p{color:var(--muted)}
+h1{font-size:30px;font-weight:700;color:#fff;margin:2px 0}
+h1::after{content:"▋";color:var(--green);margin-left:4px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){h1::after{animation:none}}
+.tagline{color:var(--muted)}
+.links{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 16px}
+.links a::before{content:"→ ";color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{border:1px solid var(--line);color:var(--yellow);padding:1px 9px;border-radius:999px;font-size:12px}
+.chip::before{content:"#";color:var(--muted)}
+section{margin-top:34px}
+h2{font-size:14px;font-weight:500;color:var(--green);margin-bottom:12px}
+h2 .p{color:var(--muted)}
+h2 .f{color:var(--cyan)}
+p{margin-bottom:8px}
+.k{color:var(--pink)}
+.m{color:var(--muted)}
+.item{padding:10px 0 10px 14px;border-left:2px solid var(--line);margin-bottom:6px}
+.item:hover{border-left-color:var(--green)}
+.title{color:#fff;font-weight:500}
+ul{list-style:none}
+.item ul li{position:relative;padding-left:16px;color:#c3cad2}
+.item ul li::before{content:"-";position:absolute;left:0;color:var(--muted)}
+.news li{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:3px 0}
+.news .d{color:var(--yellow)}
+.lk{margin-top:4px}
+.lk a{font-size:12.5px;margin-right:10px}
+.lk a::before{content:"[";color:var(--muted)}.lk a::after{content:"]";color:var(--muted)}
+.sel{color:var(--bg);background:var(--green);font-size:11px;padding:0 5px;border-radius:3px;margin-right:6px}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:4px 14px}
+.kv dt{color:var(--pink)}
+footer{margin-top:40px;color:var(--muted);font-size:12px}
+@media(max-width:600px){
+  .term{padding:20px 16px}
+  h1{font-size:24px}
+  .news li,.kv{grid-template-columns:1fr;gap:0}
+  .kv dd{margin-bottom:6px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>minha@lab:~ — zsh</span></div>
+  <div class="term" id="app"></div>
+</div>
+<script src="data.js"></script>
+<script>
+const C = window.CV;
+const H = (cmd, file) => `<h2><span class="p">$</span> ${cmd} <span class="f">${file}</span></h2>`;
+const pub = (p) => `<div class="item"><div class="title">${p.title}</div><div>${p.authors}</div>
+  <div class="m"><span class="k">${p.venue}</span> · ${p.venueFull}${p.note ? " · " + p.note : ""}</div>
+  <div class="lk">${linksHTML(p.links)}</div></div>`;
+
+document.getElementById("app").innerHTML = `
+<div class="hero">
+  ${avatarHTML()}
+  <div>
+    <div class="prompt"><span class="p">$</span> whoami</div>
+    <h1>${C.name}</h1>
+    <div class="tagline">${C.tagline}</div>
+    <div class="links">
+      <a href="${C.links.email}">email</a><a href="${C.links.github}">github</a>
+      <a href="${C.links.linkedin}">linkedin</a><a href="${C.links.cv}">cv.pdf</a>
+    </div>
+  </div>
+</div>
+<div class="chips">${C.keywords.map(k => `<span class="chip">${k.replace(/ /g, "_")}</span>`).join("")}</div>
+
+<section>${H("cat", "about.md")}<p>${C.bio}</p><p>${C.current}</p></section>
+
+<section>${H("ls", "interests/")}
+  ${C.interests.map(i => `<div class="item"><div class="title">${i.title}</div><div class="m">${i.desc}</div></div>`).join("")}
+</section>
+
+<section>${H("tail", "news.log")}<ul class="news">${C.news.map(n => `<li><span class="d">${n.date}</span><span>${n.text}</span></li>`).join("")}</ul></section>
+
+<section>${H("cat", "publications.bib")}${C.publications.map(pub).join("")}</section>
+<section>${H("cat", "talks.txt")}${C.presentations.map(pub).join("")}</section>
+
+<section>${H("ls -l", "experience/")}
+  ${C.experience.map(x => `<div class="item">
+    <div><span class="title">${x.url ? `<a href="${x.url}">${x.lab}</a>` : x.lab}</span> <span class="m">@ ${x.org}</span></div>
+    <div class="m"><span class="k">${x.role}</span> · ${x.date} · ${x.place} · advisor: ${x.advisor}</div>
+    <ul>${x.bullets.map(b => `<li>${b}</li>`).join("")}</ul></div>`).join("")}
+</section>
+
+<section>${H("ls -l", "education/")}
+  ${C.education.map(e => `<div class="item"><div class="title"><a href="${e.url}">${e.school}</a></div>
+    <div class="m">${e.degree} · ${e.date}</div><div>${e.detail}</div></div>`).join("")}
+</section>
+
+<section>${H("git log --oneline", "projects")}
+  ${C.projects.map(p => `<div class="item">
+    <div class="title">${p.selected ? '<span class="sel">pinned</span>' : ""}${p.title}</div>
+    <div class="m">${p.date} · ${p.context} · ${p.tags.map(t => `<span class="k">#${t}</span>`).join(" ")}</div>
+    <div>${p.desc}</div><div class="lk">${linksHTML(p.links)}</div></div>`).join("")}
+</section>
+
+<section>${H("cat", "skills.yaml")}<dl class="kv">${C.skills.map(s => `<dt>${s.k.toLowerCase()}:</dt><dd>${s.v}</dd>`).join("")}</dl></section>
+
+<section>${H("ls", "clubs/")}
+  <dl class="kv">${C.activities.map(a => `<dt><a href="${a.url}">${a.name}</a></dt><dd>${a.desc} <span class="m">· ${a.date}</span></dd>`).join("")}</dl>
+</section>
+
+<footer># last updated: ${C.updated}</footer>`;
+</script>
+</body>
+</html>

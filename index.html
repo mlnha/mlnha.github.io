@@ -1,496 +1,216 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Minha Lee</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minha Lee</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{--text:#111;--muted:#666;--link:#0366d6;--line:#eaecef;--bg:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+main{max-width:820px;margin:0 auto;padding:48px 16px 32px}
+h2{font-size:1.5em;margin:40px 0 14px;padding-bottom:.3em;border-bottom:1px solid var(--line)}
+/* profile (from v10, name sized like v02) */
+:root{--accent:#0297ae;--soft:#e4f5f8}
+.hero{display:grid;grid-template-columns:1fr auto;gap:36px;align-items:center;margin-bottom:8px}
+h1{font-size:2.1em;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:0;display:inline-block;position:relative}
+h1::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:4px;background:var(--accent);opacity:.85;border-radius:2px}
+h1 .ko{font-weight:400;color:#888;font-size:.6em;margin-left:4px}
+.tl{margin-top:16px;font-weight:600;color:var(--muted)}
+.bio{margin-top:10px;max-width:620px}
+.side{display:flex;flex-direction:column;align-items:center;gap:14px}
+.icons{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;max-width:220px}
+.icons a{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);color:var(--text);font-size:15px}
+.icons a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.icons a.cv{width:auto;padding:0 16px;border-radius:999px;font-size:14px;font-weight:600;background:var(--accent);color:#fff;border-color:var(--accent)}
+.avatar{width:200px;height:200px;border-radius:50%;display:grid;place-items:center;font-size:56px;font-weight:800;color:var(--accent);background:var(--soft);border:5px solid #fff;box-shadow:0 0 0 2px var(--accent)}
+.top{text-align:right;margin:-24px 0 28px;font-size:.92em;color:var(--muted)}
+.top a{margin:0 2px}
+p{margin:0 0 12px}
+.kw{display:flex;flex-wrap:wrap;row-gap:6px}
+.kw code{background:#f3f4f6;border-radius:4px;padding:1px 6px;font-size:.88em;margin-right:4px;white-space:nowrap}
+.clear{clear:both}
+ul{padding-left:22px;margin:6px 0}li{margin:4px 0}
+.news li{list-style:none;margin-left:-22px}
+.news b.d{display:inline-block;min-width:82px}
+.pub{display:flex;gap:18px;margin:18px 0}
+.thumb{flex:0 0 180px;height:110px;border-radius:6px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px;text-align:center;padding:6px;background:linear-gradient(135deg,#6a85b6,#bac8e0)}
+.thumb.alt{background:linear-gradient(135deg,#ee9ca7,#ffdde1);color:#7a2a3a}
+.thumb.g{background:linear-gradient(135deg,#43cea2,#185a9d)}
+.pub .t{font-weight:700;font-size:1.05em;line-height:1.35}
+.pub .meta{margin-top:2px}
+.pub .ln a{margin-right:6px}
+.ent{margin:12px 0}.ent .r{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.ent .d{color:var(--muted);font-size:.92em}
+.sub{color:var(--muted);font-size:.93em}
+/* timeline for Education / Experience */
+.tline{position:relative;padding-left:58px}
+.tline::before{content:"";position:absolute;left:19px;top:14px;bottom:14px;width:2px;background:var(--line)}
+.tline .ent{position:relative;margin:0;padding:8px 0 16px;min-height:56px}
+.tline .logo{position:absolute;left:-58px;top:6px;width:40px;height:40px;border-radius:10px;background:#fff;border:1.5px solid var(--line);box-shadow:0 0 0 4px var(--bg);display:grid;place-items:center;overflow:hidden}
+.tline .logo img{width:30px;height:30px;object-fit:contain}
+.tline .ent.now .logo{border-color:var(--accent);box-shadow:0 0 0 4px var(--bg),0 0 0 6px var(--soft)}
+.prj{margin:18px 0}.prj .r b{flex:1 1 400px}
+.more{margin:6px 0 0}
+.more summary{cursor:pointer;display:inline-block;list-style:none;color:var(--link);font-weight:600;font-size:.95em;padding:4px 0}
+.more summary::-webkit-details-marker{display:none}
+.more summary::before{content:"▸ ";display:inline-block;transition:transform .15s}
+.more[open] summary::before{transform:rotate(90deg)}
+.more[open] summary{margin-bottom:4px}
+.sel{display:inline-block;vertical-align:2px;margin-left:6px;padding:0 8px;border-radius:999px;font-size:11px;font-weight:600;line-height:18px;color:var(--accent);background:var(--soft);border:1px solid var(--accent)}
+footer{max-width:820px;margin:0 auto;padding:24px 16px 48px;color:var(--muted);font-size:.85em;border-top:1px solid var(--line)}
+@media(max-width:600px){.top{text-align:left;margin:-24px 0 20px}.hero{grid-template-columns:1fr;gap:16px}.side{order:-1;align-items:flex-start}.icons{justify-content:flex-start;max-width:none}.avatar{width:110px;height:110px;font-size:32px}.pub{flex-direction:column;gap:8px}.thumb{flex-basis:auto;width:100%;height:120px}}
+</style>
 </head>
 <body>
-
-    <header>
-        <nav>
-            <ul>
-                <li><a href="#about">About Me</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#publications">Publications</a></li>
-                <li><a href="#presentation">Presentation</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#additional-info">Additional Info</a></li>
-            </ul>
-        </nav>
-    </header>
-
-    <main>
-        <section id="hero">
-            <h1>Minha Lee</h1>
-            <p>Computer Science & Engineering student with a passion for Computer Vision and Autonomous Robotics.</p>
-            <div class="contact-info">
-                <a href="mailto:minha0324@korea.ac.kr"><i class="fas fa-envelope"></i></a>
-                <a href="http://linkedin.com/in/minha-lee-b2a594366"><i class="fab fa-linkedin"></i></a>
-                <a href="https://github.com/mlnha"><i class="fab fa-github"></i></a>
-                <a href="https://drive.google.com/file/d/1p2GqxevcqCzbBYOePVGDgHLoIaqE5nhd/view?usp=drivesdk" target="_blank" title="CV" class="cv-link">CV</a>
-                <!-- <a href="https://drive.google.com/file/d/1py2YVkO8yzlHjRlGcPt8n5n0rzhb2Crn/view?usp=share_link" target="_blank" title="CV"><i class="fas fa-file-pdf"></i></a> -->
-            </div>
-        </section>
-
-        <section id="about">
-            <h2>About Me</h2>
-            <p>
-                Hi, I’m <strong>Minha Lee</strong>, a student deeply interested in computer vision and robotics, especially 3D reconstruction and world model building. 
-                I hold a B.S. in <a href="https://cs.korea.ac.kr/cs/index.do" target="_blank"><strong>Computer Science and Engineering from Korea University</strong></a>.
-                 I have conducted research in both computer vision and robotics across <a href="https://www.korea.ac.kr/sites/ko/index.do" target="_blank">Korea University</a>, 
-                 the <a href="https://www.washington.edu/" target="_blank">University of Washington</a>, 
-                 <a href="https://www.kist.re.kr/" target="_blank">Korea Institute of Science and Technology</a>, 
-                 and <a href="https://alinlab.kaist.ac.kr/index.html" target="_blank">Korea Advanced Institute of Science and Technology</a>.
-            
-
-            <h3 style="margin-top: 1.5rem; margin-bottom: 0.5rem; border-bottom: none; padding-bottom: 0;">Research Interests</h3>
-            <p style="font-style: italic; color: #4d0b87; margin-top: 1.5rem; margin-bottom: 0.5rem;">
-                #Computer Vision | #3D Reconstruction | #Robotics | #World Model | #Deep Learning
-            </p>
-            <ul class="nested-list" style="margin-top: 0; margin-left: 20px;">
-                <li><strong>Robust 3D Reconstruction</strong>: Developing methods that maintain reconstruction quality under occlusion, noise, and incomplete observations. </li>
-                <li><strong>World Model Construction</strong>: Build object-centric and scene-level world models from accurate 3D reconstructions, enabling robots to understand, predict, simulate, and plan in their environments.</li>
-                <li><strong>Automated Data Generation for Robotics</strong>: Use world-model-based simulations to generate high-quality training data, reducing reliance on costly real-world experiments.</li>
-            </ul>
-
-            <h3>Education</h3>
-            <div style="position: relative;">
-                <strong class="university-name">
-                    <a href="https://www.korea.ac.kr/sites/ko/index.do" class="no-style-link" target="_blank">Korea University</a>
-                </strong>
-    
-                <span style="position: absolute; right: 0; top: 0; font-size: 14px; font-weight: 300; color: gray;">
-                    Mar 2022 - Feb 2026
-                </span>
-            </div>
-
-            <p>B.S. in Computer Science and Engineering</p> 
-
-            <ul class="nested-list">
-                <li>Major GPA: 4.33/4.5 
-                    <a href="https://drive.google.com/file/d/1MQzjR0Fzj1yK9dmpEoMXccQJBlgv-FEp/view?usp=share_link" target="_blank" style="font-weight: bold; text-decoration: none;">
-                        [Link] <i class="fas fa-external-link-alt"></i>
-                    </a>
-                </li>
-                <li>Relevant Coursework: Data Structure, Algorithms, Deep Learning, Artificial Intelligence, Natural Language Processing, Introduction to Compute Vision Its Application,
-                    Operating Systems, Interactive Visualization, Machine Learning</li>
-            </ul>
-
-
-            <div style="position: relative;">
-                <strong class="university-name">
-                    <a href="https://www.washington.edu/" class="no-style-link" target="_blank">University of Washington</a>
-                </strong>
-    
-                <span style="position: absolute; right: 0; top: 0; font-size: 14px; font-weight: 300; color: gray;">
-                    Mar 2025 - Jun 2025
-                </span>
-            </div>
-
-            <p>Exchange Student in Computer Science and Engineering</p> 
-
-            <ul class="nested-list">
-                <li>Exchange GPA: 3.75/4.0 
-                    <a href="https://drive.google.com/file/d/1TBDqSaO996mcVzmfXAKM4TaB7Gy2Q2v8/view?usp=share_link" target="_blank" style="font-weight: bold; text-decoration: none;">
-                        [Link] <i class="fas fa-external-link-alt"></i>
-                    </a>
-                </li>
-                <li>Relevant Coursework: Autonomous Robotics, AI-Robotics, Research Seminar - Robotics Colloquium</li>
-            </ul>
-
-            </section>
-
-        <section id="experience">
-            <h2>Experience</h2>
-            <h3>Research Intern</h3>
-
-            <!-- <h3>Research Intern</h3> -->
-             <div class="experience-item" style="position: relative;">
-                <strong style="display: inline-block;">
-                    <a href="https://alinlab.kaist.ac.kr/index.html" class="no-style-link" target="_blank">
-                        Korea Advanced Institute of Science and Technology (KAIST) 
-                    </a>
-                </strong>
-                <span style="position: absolute; right: 0; top: 0; font-size: 14px; font-weight: 300; color: gray;">
-                    Seoul, Korea
-                    <br>
-                    Mar 2026 - Present
-                </span>
-
-                
-                <div style="font-size: 14px; font-weight: 300; color: gray; margin-top: 2px;">
-                    Advised by Prof. Jinwoo Shin
-                </div>
-                <ul class="nested-list">
-                    <li>Conducting research on multi-view image-to-3D mesh reconstruction for robust 3D environment understanding.</li>
-                    <li>Experimenting with reconstruction models to identify limitations and explore potential improvements.</li>
-                </ul>
-            </div>
-            
-            <div class="experience-item" style="position: relative;">
-                <strong style="display: inline-block;">
-                    <a href="https://www.kist.re.kr/ko/research/advanced-materials-humanoidgreeting.do" class="no-style-link" target="_blank">
-                        Humanoid Research Center, Korea Institute of Science and Technology (KIST)
-                    </a>
-                </strong>
-                <span style="position: absolute; right: 0; top: 0; font-size: 14px; font-weight: 300; color: gray;">
-                    Seoul, Korea
-                    <br>
-                    Sep 2025 - Dec 2025
-                    <br>
-                    Mar 2026 - Present
-                </span>
-
-                
-                <div style="font-size: 14px; font-weight: 300; color: gray; margin-top: 2px;">
-                    Advised by Dr. Jung-Min Park
-                </div>
-                <ul class="nested-list">
-                    <li>Developed HCI (Human-Computer Interaction) and HRI (Human-Robot Interaction) technologies within Mixed Environments (VR, XR).</li>
-                    <li>Conducted a  survey and trend analysis in the field to summarize recent advances.</li>
-                    <li>
-                        Developed a context-aware 3D Undo System for physics-based VR environments to address the irreversibility of cascading physical interactions.
-                        <ul style="list-style-type: circle; margin-left: 20px; margin-top: 5px;">
-                            <li>Engineered dual restoration mechanisms: an action-based approach and an object-based approach.</li>
-                            <li>Validated the system's efficacy through comprehensive user studies, analyzing task performance metrics and usability scores.</li>
-                            <li>Authored a research paper detailing the system architecture and user study findings.</li>
-                        </ul>
-                    </li>
-                    <li>Participated in the development of AI-driven robotic planning, with the goal of enabling robots to reason and generate task plans in a manner similar to human thinking.</li>
-                    <li>Currently developing a robotics system integrating ROS, Unity, and database components, enabling a robot to manipulate valves in a simulated environment and preparing for deployment in real-world robotic platforms.</li>
-                </ul>
-            </div>
-
-            <div class="experience-item" style="position: relative;">
-                <strong style="display: inline-block;">
-                    <a href="https://personalrobotics.cs.washington.edu" class="no-style-link" target="_blank">
-                        Personal Robotics Lab, University of Washington
-                    </a>
-                </strong>
-                <span style="position: absolute; right: 0; top: 0; font-size: 14px; font-weight: 300; color: gray;">
-                    Seattle, Washington
-                    <br>
-                    Mar 2025 – Jan 2026
-                </span>
-                <div style="font-size: 14px; font-weight: 300; color: gray; margin-top: 2px;">
-                    Advised by Prof. 
-                    <a href="https://goodrobot.ai" class="no-style-link" target="_blank">
-                        Siddhartha Srinivasa
-                    </a>
-                </div>
-                <ul class="nested-list">
-                    <li>Conducted research at the intersection of 3D vision and robotics, focusing on occlusion-robust object reconstruction for robotic manipulation.</li>
-                    <li>Reviewed 3D Reconstruction literature and analyzed recent research trends.</li>
-                    <li>
-                        Investigated failure cases of <a href="https://bundlesdf.github.io/" class="no-style-link" target="_blank">BundleSDF</a> under hand-object occlusion and implemented reconstruction improvements across pre-processing and post-processing stages.
-                        <!-- <a href="https://drive.google.com/file/d/1AcJlYAHANUmzUBqm38_P5CNzS7Uzu-Iy/view?usp=share_link" target="_blank" style="text-decoration: none; color: inherit; margin-left: 4px;" title="View Document">
-                        <i class="fas fa-file-alt"></i>
-                        </a>
-                        <ul style="list-style-type: circle; margin-left: 20px; margin-top: 5px;">
-                            <li>Pre-processing: Utilized image inpainting.</li>
-                            <li>Training: Attempted to leverage category-level priors.</li>
-                            <li>Post-processing: Integrated mesh filling or InstantMesh fusion.</li>
-                        </ul> -->
-                    </li>
-                    <li>Built a custom RGB-D dataset using an <a href="https://www.orbbec.com/products/tof-camera/femto-bolt/" class="no-style-link" target="_blank">Orbbec camera</a> to evaluate reconstruction performance under real interaction scenarios.</li>
-                    <li>Extended the project into a <a href="https://scalable-real2sim.github.io/" class="no-style-link" target="_blank">Real2Sim</a> pipeline by integrating 3D mesh generation with physical parameter estimation (mass, center of mass, inertia), enabling the construction of simulation-ready digital twins.</li>
-                </ul>
-            </div>
-
-            <div class="experience-item" style="position: relative;">
-                <strong style="display: inline-block;">
-                    <a href="https://kuaicv.com" class="no-style-link" target="_blank">
-                        Computer Vision Lab, Korea University
-                    </a>
-                </strong>
-                <span style="position: absolute; right: 0; top: 0; font-size: 14px; font-weight: 300; color: gray;">
-                    Seoul, Korea
-                    <br>
-                    Jul 2024 - Dec 2024
-                </span>
-                <div style="font-size: 14px; font-weight: 300; color: gray; margin-top: 2px;">
-                    Advised by Prof. Sangpil Kim
-                </div>
-                <ul class="nested-list">
-                    <li>Conducted an in-depth analysis of literature in 3D vision and Novel View Synthesis (NVS).</li>
-                    <li>Investigated the geometric limitations of feed-forward 3D Gaussian Splatting models (e.g., pixelSplat), identifying depth map fidelity as the primary bottleneck for NVS quality.</li>
-                    <li>
-                        Leveraged single-view depth estimation models, such as Marigold and EVP, to generate high-fidelity depth maps, thereby enhancing the geometry accuracy of 3D reconstruction. 
-                        <a href="https://www.notion.so/KUAICVLAB-2b196aaa2a70803ea4c3e346241c320d?source=copy_link" target="_blank" style="text-decoration: none; color: inherit; margin-left: 4px;" title="View Document">
-                        <i class="fas fa-file-alt"></i>
-                        </a>
-                    </li>
-                </ul>
-            </div>
-
-            <div class="experience-item" style="position: relative;">
-                <strong style="display: inline-block;">
-                    Hypermedia Lab, Korea University
-                </strong>
-                <span style="position: absolute; right: 0; top: 0; font-size: 14px; font-weight: 300; color: gray;">
-                    Seoul, Korea
-                    <br>
-                    Jan 2023 - Jul 2024
-                </span>
-                <div style="font-size: 14px; font-weight: 300; color: gray; margin-top: 2px;">
-                    Advised by Prof. Seongbin Park
-                </div>
-
-                <ul class="nested-list">
-                    <li>Reviewed and summarized research papers on P vs. NP and contributed to writing a related paper.</li>
-                </ul>
-            </div>
-
-        </section>
-
-        <section id="projects">
-            <h2>Projects</h2>
-            <p style="font-size: 0.9rem; color: #666; margin-top: -10px; margin-bottom: 30px;">
-                📍 : selected projects
-            </p>
-            <div class="experience-item" id="robust-3d-reconstruction">
-                <h3 style="position: relative;">
-                    📍 A Portable System for 3D Reconstruction and Physical Parameter Estimation of Grasped Objects
-                    <a href="https://drive.google.com/file/d/1AcJlYAHANUmzUBqm38_P5CNzS7Uzu-Iy/view?usp=share_link" target="_blank" class="github-link" style="position: absolute; right: 0; top: 0; font-size: 20px; font-weight: normal;">
-                        <i class="fas fa-file-alt"></i>
-                    </a>
-                    <span style="display: block; font-size: 14px; font-weight: 300; color: gray; margin-top: 2px;">Mar 2025 – Jan 2026</span>
-                </h3>
-                <ul class="nested-list">
-                    <li>Undergraduate Research/Projects at the UW Personal Robotics Lab</li>
-                    <li>Investigated structural reconstruction failures in <a href="https://bundlesdf.github.io/" class="no-style-link" target="_blank">BundleSDF</a>, which struggled to restore missing geometry during 3D reconstruction under occlusion.</li>
-                    <li>Designed a layered mitigation strategy spanning pre-processing, model-level exploration, and post-processing refinement.
-                        <ul style="list-style-type: circle; margin-left: 20px;">
-                            <li>Pre-processing: Applied <a href="https://github.com/geekyutao/Inpaint-Anything" class="no-style-link" target="_blank">Inpaint-Anything</a> to reduce occlusion-induced missing geometry prior to reconstruction.</li>
-                            <li>Model-level: Attempted to leverage category-level priors to guide the reconstruction of missing parts using <a href="https://yccyenchicheng.github.io/AutoSDF/" class="no-style-link" target="_blank">AutoSDF</a>.</li>
-                            <li>Post-processing: Integrated mesh filling or <a href="https://github.com/TencentARC/InstantMesh" class="no-style-link" target="_blank">InstantMesh</a> fusion to seamlessly complete the object surfaces.</li>
-                        </ul>
-                    </li>
-                    <li>Constructed a custom RGB-D dataset using an Orbbec camera to evaluate reconstruction performance under real interaction scenarios.</li>
-                    <li>Extended the reconstruction pipeline into a Real2Sim framework by estimating physical parameters (mass, center of mass, inertia) and constructing simulation-ready digital twins.</li>
-                        <ul style="list-style-type: circle; margin-left: 20px;">
-                            <li>Ensured generalizability by designing the system to rely only on data captured from the robot's gripper, making the solution robot-arm-agnostic.</li>
-                            <li>Collaborated with another undergraduate researcher who managed the hardware setup for dataset collection.</li>
-                        </ul>
-                    <li>Highlighted the limitations of purely geometric reconstruction and emphasized the integration of perception and dynamics for embodied world modeling.</li>
-                    <li>Tools Used: Python, ROS, Ubuntu</li>
-                </ul>
-            </div>
-            
-            <h3 style="position: relative;">
-                📍 CUT3R-Based Surprise Measurement <br>      in General 3D World for Robotic System
-                <a href="https://drive.google.com/file/d/1ESugcYEDNkqD54L0XWSwK0RDFc5sPoZV/view?usp=share_link" target="_blank" class="github-link" style="position: absolute; right: 0; top: 0; font-size: 20px; font-weight: normal;">
-                    <i class="fas fa-file-alt"></i>
-                </a>
-                <span style="display: block; font-size: 14px; font-weight: 300; color: gray; margin-top: 2px;">Apr 2025 – Jun 2025</span>
-            </h3>
-            <ul class="nested-list">
-                <li>Term project for the AI-Robotics course of 2025-Spring quarter, resulting in a poster presentation.</li>
-                <li>Researched and implemented <a href="https://cut3r.github.io/" class="no-style-link" target="_blank">CUT3R</a> for surprise measurement.</li>
-                <li>Collected and preprocessed real-world video datasets in static indoor and dynamic outdoor environments.</li>
-                <li>Quantified surprise in the CUT3R model by tracking changes in persistent spatial understanding via L-infinity norm and detecting events exceeding an EMA-based adaptive threshold.</li>
-                <li>Validated the framework on driving datasets, successfully detecting six key surprise events aligned with intuitive expectations.</li>
-                <li>
-                    Conducted an individual project extension, integrating Vision-Language Models (VLMs) to annotate datasets, and attempted to develop a framework for more robust and stabilized surprise measurement.
-                    <a href="https://www.notion.so/VLM-Augmented-Cognitive-Surprise-Measurement-in-3D-Environments-Addressing-the-Ground-Truth-Challen-2b496aaa2a708040b3f5c1cd92f476ba?source=copy_link" target="_blank" style="text-decoration: none; color: inherit; margin-left: 4px;" title="View Document">
-                    <i class="fas fa-file-alt"></i>
-                    </a>
-                </li>                
-                <li>Tools Used: Python</li>
-            </ul>
-
-            <!-- <h3>Vision-Based Interior Designer <a href="https://github.com/mlnha/Vision-Based-Interior-Designer" target="_blank" class="github-link"><i class="fab fa-github"></i></a></h3> -->
-            <h3 style="position: relative;">
-                Vision-Based Interior Designer
-                <a href="https://github.com/mlnha/Vision-Based-Interior-Designer" target="_blank" class="github-link" style="position: absolute; right: 0; top: 0; font-size: 20px; font-weight: normal;">
-                    <i class="fab fa-github"></i>
-                </a>
-                <span style="display: block; font-size: 14px; font-weight: 300; color: gray; margin-top: 2px;">Dec 2024 – Feb 2025</span>
-            </h3>
-            <ul class="nested-list">
-                <li>Team project conducted at a Deep Learning Society AIKU</li>
-                <li>Researched papers and code related to 3D reconstruction and similar projects.</li>
-                <li>Explored and implemented technologies such as <a href="https://dreamgaussian.github.io/" class="no-style-link" target="_blank">DreamGaussian</a> and <a href="https://nvlabs.github.io/instant-ngp/" class="no-style-link" target="_blank"><a href="https://github.com/rishikksh20/ViViT-pytorch" class="no-style-link" target="_blank">InstantNeRF</a>.</li>
-                <li>Generated depth maps using <a href="https://marigoldmonodepth.github.io/" class="no-style-link" target="_blank">Marigold</a> and created meshes from the depth maps.</li>
-                <li>Captured multi-view videos and applied GAN-based models with textual prompts, followed by 3D reconstruction for rendering and visualization.</li>
-                <li>Tools Used: Python</li>
-            </ul>
-
-             <h3 style="position: relative;">
-                Predictive Modelling for Online Ad Click Behaviour
-                <a href="https://github.com/mlnha/IWC426-Prediction-Model-Project.git" target="_blank" class="github-link" style="position: absolute; right: 0; top: 0; font-size: 20px; font-weight: normal;">
-                    <i class="fab fa-github"></i>
-                </a>
-                <span style="display: block; font-size: 14px; font-weight: 300; color: gray; margin-top: 2px;">Dec 2024 – Jan 2025</span>
-            </h3>
-            <ul class="nested-list">
-                <li>Term project for the Machine Learning course of 2024-Winter session</li>
-                <li>Preprocessed the dataset using one-hot encoding.</li>
-                <li>Trained various models including logistic regression, classification trees, and random forests.</li>
-                <li>Evaluated model performance using accuracy, precision, recall, and F1-score.</li>
-                <li>Tools Used: Python</li>
-            </ul>
-
-            <h3 style="position: relative;">
-                Cafe Recommendation System
-                <a href="https://github.com/mlnha/24-2-cafe-rec" target="_blank" class="github-link" style="position: absolute; right: 0; top: 0; font-size: 20px; font-weight: normal;">
-                    <i class="fab fa-github"></i>
-                </a>
-                <span style="display: block; font-size: 14px; font-weight: 300; color: gray; margin-top: 2px;">Sep 2024 – Dec 2024</span>
-            </h3>
-            <ul class="nested-list">
-                <li>Team project conducted at a Deep Learning Society AIKU</li>
-                <li>Collected and structured a large-scale dataset of online cafe reviews and images via web crawling.</li>
-                <li>Implemented the core system using a cafe image classification model combined with prompt engineering and iterative refinement for model generation.</li>
-                <li>Tools Used: Python</li>
-            </ul>
-
-            <h3 style="position: relative;">
-                Sketch-based Fashion Item Retrieval system (FashionSBIR)
-                <a href="https://github.com/mlnha/FashionSBIR" target="_blank" class="github-link" style="position: absolute; right: 0; top: 0; font-size: 20px; font-weight: normal;">
-                    <i class="fab fa-github"></i>
-                </a>
-                <span style="display: block; font-size: 14px; font-weight: 300; color: gray; margin-top: 2px;">Jun 2024 – Aug 2024</span>
-            </h3>
-            <ul class="nested-list">
-                <li>Team project conducted at a Deep Learning Society AIKU</li>
-                <li>Preprocessed the dataset, including the addition of Canny edge maps.</li>
-                <li>Leveraged CLIP’s vision and text encoders to extract embeddings for images, sketches, and text, and trained a metric-learning model using contrastive learning.</li>
-                <li>Tools Used: Python</li>
-            </ul>
-
-            <h3 style="position: relative;">
-                Technical Science Expert Question and Answer Model Project
-                <span style="display: block; font-size: 14px; font-weight: 300; color: gray; margin-top: 2px;">Mar 2024 – May 2024</span>
-            </h3>
-            <ul class="nested-list">
-                <li>Term project for the Natural Language Processing course of 2024-Spring semester</li>
-                <li>Developed a question-answering model using BERT, Longformer, and BART architectures.</li>
-                <li>Preprocessed domain-specific documents into SQuAD format, creating multiple datasets with or without HTML tags.</li>
-                <li>Conducted comparative experiments across models and preprocessing variations, evaluating performance with custom F1 and Exact Match (EM) metrics to validate hypotheses and analyze model sensitivity.</li>
-                <li>Tools Used: Python, PyTorch, Hugging Face</li>
-            </ul>
-
-            <h3 style="position: relative;">
-                Korean Sign Language Translator
-                <a href="https://github.com/mlnha/24-1-sign-language-translation" target="_blank" class="github-link" style="position: absolute; right: 0; top: 0; font-size: 20px; font-weight: normal;">
-                    <i class="fab fa-github"></i>
-                </a>
-                <span style="display: block; font-size: 14px; font-weight: 300; color: gray; margin-top: 2px;">Mar 2024 – Jun 2024</span>
-            </h3>
-            <ul class="nested-list">
-                <li>Term project for the Introduction to Computer Vision Its Application course of 2024-Spring semester</li>
-                <li>Developed a real-time Korean Sign Language translator using ViViT-based model.</li>
-                <li>Preprocessed a sign language video dataset by extracting joint coordinates with MediaPipe and overlaying them on the videos.</li>
-                <li>Developed a dictionary-like module for storing word feature representations.</li>
-                <li>Achieved best training performance by fine-tuning on the pose-landmark overlay dataset, with a validation loss of 0.8679 and Top-1 accuracy of 87.0%.</li>
-                <li>At inference, combining Manhattan Distance with an RBF kernel and average pooling on the original dataset achieved the highest accuracy of 57.0%.</li>
-                <li>Tools Used: Python, PyTorch, Hugging Face</li>
-            </ul>
-
-        </section>
-
-        <section id="publications">
-            <h2>Publications</h2>
-            <div style="font-size: 16px; line-height: 1.6;">
-                <!-- <p style="margin-bottom: 8px;">
-                    [1] <strong>Minha Lee</strong>, Yi Ru Wang, Alexander Yu. 
-                    A Portable System for 3D Reconstruction and Physical Parameter Estimation of Grasped Objects, 
-                    <em>Work in progress</em>, 2025
-                </p> -->
-                <p style="margin-bottom: 8px;">
-                    [2] <strong>Minha Lee</strong>, Jung-Min Park, Sang-Yup Han. 
-                    Toward Context-Aware and Causally Coherent Undo in Physics-based Virtual Reality, 
-                    <em>Accepted for presentation and publication (to appear) in the Proceedings of HCI International 2026 (HCII 2026) – Affiliated Conference: Virtual, Augmented and Mixed Reality (VAMR 2026), </em> Springer, 2026
-                    <a href="https://drive.google.com/file/d/1W_17wHCr-UM5gadagNqiDgY7YNK4PKZP/view?usp=sharing" target="_blank" style="font-weight: bold; text-decoration: none;">
-                        [Link] <i class="fas fa-external-link-alt"></i>
-                    </a>
-                </p>
-                <!-- <p style="margin-bottom: 8px;">
-                    [3] <strong>Minha Lee</strong>, Soyeon Jeong, and Seongbin Park. 
-                    On hypotheses under which P = NP, 
-                    <em>Informal Presentation at Computability in Europe 2023 (CiE 2023)</em>, 2023 
-                    <a href="https://www.viam.science.tsu.ge/cie2023/" target="_blank" style="font-weight: bold; text-decoration: none;">
-                        [Link] <i class="fas fa-external-link-alt"></i>
-                    </a>
-                </p> -->
-            </div>
-            
-
-        </section>
-
-        <section id="presentations">
-            <h2>Presentations</h2>
-            <div style="font-size: 16px; line-height: 1.6;">
-                    <p style="margin-bottom: 8px;">
-                        [1] <strong>Minha Lee</strong>, Soyeon Jeong, and Seongbin Park. 
-                        On hypotheses under which P = NP, 
-                        <em>Informal Presentation at Computability in Europe 2023 (CiE 2023)</em>, July 24-28, 2023 
-                        <a href="https://www.viam.science.tsu.ge/cie2023/" target="_blank" style="font-weight: bold; text-decoration: none;">
-                            [Link] <i class="fas fa-external-link-alt"></i>
-                        </a>
-                    </p>
-            </div>
-        </section>
-
-        <section id="skills">
-            <h2>Skills & Technologies</h2>
-            <ul class="nested-list">
-                <li><strong>Programming Languages:</strong> Python, C, SQL, C++, HTML, ROS</li>
-                <li><strong>Frameworks & Libraries:</strong> PyTorch, TensorFlow, OpenCV, NumPy, SciPy</li>
-                <li><strong>Tools & Platforms:</strong> GitHub, Linux, VS Code, Jupyter Notebook, Hugging Face, Unity</li>
-                <li>
-                    <strong>English Skills:</strong> TOEFL ibt 105 (Mar 2025) 
-                    <a href="https://drive.google.com/file/d/14qUFpnN5Si8Z-JDjlLA5oifSjjT-lRVw/view?usp=share_link" target="_blank" style="font-weight: bold; text-decoration: none;">
-                        [Link] <i class="fas fa-external-link-alt"></i>
-                    </a>
-                </li>
-            </ul>
-            </section>
-        
-        <section id="additional-info">
-            <h2>Additional Information</h2>
-            <strong>Extracurricular Activities</strong>
-            <ul class="nested-list">
-                <li>
-                    <a href="https://kucc.co.kr/" class="no-style-link" target="_blank"><strong>KUCC</strong></a>: Computer Club, Korea University
-                    <span style="display: block; font-size: 14px; font-weight: 300; color: gray; margin-top: 2px;">Sep 2022 – Mar 2023</span>
-                    <ul class="nested-list">
-                        <li>Interdisciplinary Community: As a central university club, engaged with members from a wide range of academic backgrounds.</li>
-                        <li>Django Study: Participated in weekly Django study sessions, following textbooks and coding along to strengthen practical skills.</li>
-                    </ul>
-                </li>
-                
-                <li>
-                    <a href="https://kwebofficial.com/" class="no-style-link" target="_blank"><strong>KWEB</strong></a>: Web Development Club, Korea University
-                    <span style="display: block; font-size: 14px; font-weight: 300; color: gray; margin-top: 2px;">Mar 2023 – Feb 2024</span>
-                    <ul class="nested-list">
-                        <li>Web Development Study: Conducted studies on web development topics, including HTML, databases, and SQL. Held once a week.</li>
-                    </ul>
-                </li>
-                
-                <li>
-                    <a href="https://aiku.notion.site/" class="no-style-link" target="_blank"><strong>AIKU</strong></a>: Deep Learning Society, Korea University 
-                    <span style="display: block; font-size: 14px; font-weight: 300; color: gray; margin-top: 2px;">Dec 2023 - Feb 2025</span>
-                    <ul class="nested-list">
-                        <li>Deep Learning Study: Reviewed fundamental concepts of deep learning and explored various models, with a focus on studying the latest advancements in the field. Held twice a week.</li>
-                        <li>Paper Study: Selected and presented academic papers weekly, leading discussions to share insights, ask questions, and explore different perspectives. Held once a week.</li>
-                        <li>Project: Collaborated in teams to work on various deep learning-related projects, tackling different topics and challenges. Completed one project each semester and during vacation periods.</li>
-                    </ul>
-                </li>
-                
-            </ul>
-    </main>
-
-    <footer>
-        <p>Last updated in April 2026</p>
-    </footer>
-
-</body>
-</html>
-
-
+<div id="app">
+<main>
+  <div class="top"><a href="#news">News</a> · <a href="#publications">Publications</a> · <a href="#projects">Projects</a> · <a href="#education">Education</a> · <a href="#experience">Experience</a></div>
+  <header class="hero">
+    <div>
+      <h1>Minha Lee</h1>
+      <div class="tl">Computer Vision · 3D Vision · Robotics</div>
+      <div class="bio"><p>I'm a researcher interested in computer vision and robotics, especially <b>3D vision</b> and <b>world models</b>.
+    I aim to recover 3D geometry robustly under occlusion and noise, build object- and scene-level world models on top of it that let robots predict, simulate, and plan,
+    and use those models to generate training data for robotics.
+    I hold a B.S. in <a href="https://cs.korea.ac.kr/cs/index.do">Computer Science and Engineering</a> from <a href="https://www.korea.ac.kr/sites/ko/index.do">Korea University</a>.
+    I have conducted research in computer vision and robotics at <a href="https://www.korea.ac.kr/sites/ko/index.do">Korea University</a>,
+    the <a href="https://www.washington.edu/">University of Washington</a>, <a href="https://www.kist.re.kr/">KIST</a>,
+    and <a href="https://alinlab.kaist.ac.kr/index.html">KAIST</a>.</p>
+<p>Currently, I am an M.S. student at <a href="https://alinlab.kaist.ac.kr/index.html">KAIST ALIN Lab</a>, advised by Prof. Jinwoo Shin.</p>
+</div>
+    </div>
+    <div class="side">
+      <div class="avatar" aria-label="photo placeholder">ML</div>
+      <div class="icons">
+        <a class="cv" href="https://drive.google.com/file/d/1p2GqxevcqCzbBYOePVGDgHLoIaqE5nhd/view?usp=drivesdk" target="_blank" rel="noopener">CV</a>
+        <a href="mailto:minha0324@korea.ac.kr" title="Email"><i class="fa-solid fa-envelope"></i></a>
+        <a href="https://github.com/mlnha" title="GitHub" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
+        <a href="http://linkedin.com/in/minha-lee-b2a594366" title="LinkedIn" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i></a>
+      </div>
+    </div>
+  </header>
+  <p class="kw"><code>Computer Vision</code><code>3D Vision</code><code>Robotics</code><code>World Model</code><code>Deep Learning</code></p>
+  <h2 id="news">News</h2>
+  <ul class="news"><li><b class="d">[Sep 2026]</b> 🔬 Started my M.S. at <a href="https://alinlab.kaist.ac.kr/index.html">KAIST ALIN Lab</a>, advised by Prof. Jinwoo Shin.</li>
+<li><b class="d">[Mar 2026]</b> 🎉 Joined <a href="https://alinlab.kaist.ac.kr/index.html">KAIST ALIN Lab</a> as a research intern.</li>
+<li><b class="d">[Feb 2026]</b> 🎓 Graduated from Korea University (B.S. in CSE).</li>
+<li><b class="d">[Dec 2025]</b> 📄 Paper on context-aware undo in physics-based VR accepted to <b>HCII 2026 (VAMR)</b>.</li>
+<li><b class="d">[Sep 2025]</b> ✈️ Joined the Humanoid Research Center at <a href="https://www.kist.re.kr/">KIST</a>.</li>
+<li><b class="d">[Mar 2025]</b> 🔬 Started exchange at UW and joined the <a href="https://personalrobotics.cs.washington.edu">Personal Robotics Lab</a>.</li>
+</ul>
+  <h2 id="publications">Publications</h2>
+  <div class="pub">
+    <div class="thumb ">NeurIPS 2026</div>
+    <div><div class="t">Pose6DAug: Physically Plausible Multi-View Object Swapping for Robot Data Augmentation</div>
+<div class="meta">Jonghoon Lee*, Seong Hyeon Park*, Byungwoo Jeon, <b>Minha Lee</b>, Jinwoo Shin</div>
+      <div><b>NeurIPS 2026</b> · <i>*Equal contribution</i></div>
+      <div class="sub">Conference on Neural Information Processing Systems (NeurIPS), 2026</div>
+<div class="ln"><a href="https://arxiv.org/abs/2606.20118" target="_blank" rel="noopener">[arXiv]</a></div>
+</div>
+</div>
+<div class="pub">
+    <div class="thumb alt">HCII 2026 (VAMR)</div>
+    <div><div class="t">Toward Context-Aware and Causally Coherent Undo in Physics-based Virtual Reality</div>
+<div class="meta"><b>Minha Lee</b>, Jung-Min Park, Sang-Yup Han</div>
+      <div><b>HCII 2026 (VAMR)</b></div>
+      <div class="sub">Proceedings of HCI International 2026 – Virtual, Augmented and Mixed Reality (VAMR 2026), Springer</div>
+<div class="ln"><a href="https://link.springer.com/chapter/10.1007/978-3-032-31424-6_14" target="_blank" rel="noopener">[Paper]</a></div>
+</div>
+</div>
+<div class="pub">
+    <div class="thumb g">CiE 2023</div>
+    <div><div class="t">On hypotheses under which P = NP</div>
+<div class="meta"><b>Minha Lee</b>, Soyeon Jeong, Seongbin Park</div>
+      <div><b>CiE 2023</b></div>
+      <div class="sub">Informal Presentation at Computability in Europe 2023, July 24–28, 2023</div>
+<div class="ln"><a href="https://www.viam.science.tsu.ge/cie2023/" target="_blank" rel="noopener">[Link]</a></div>
+</div>
+</div>
+  <h2 id="projects">Projects</h2>
+  <div class="ent prj"><div class="r"><b>A Portable System for 3D Reconstruction and Physical Parameter Estimation of Grasped Objects <span class="sel">Selected</span></b><span class="d">Mar 2025 – Jan 2026</span></div>
+    <div class="sub">UW Personal Robotics Lab</div>
+<div>Layered mitigation of BundleSDF failures under occlusion (inpainting, category priors, mesh completion), extended to a robot-arm-agnostic Real2Sim pipeline producing simulation-ready digital twins.</div>
+<div class="ln"><a href="https://drive.google.com/file/d/1AcJlYAHANUmzUBqm38_P5CNzS7Uzu-Iy/view?usp=share_link" target="_blank" rel="noopener">[Report]</a></div>
+</div>
+<div class="ent prj"><div class="r"><b>CUT3R-Based Surprise Measurement in General 3D World for Robotic Systems <span class="sel">Selected</span></b><span class="d">Apr 2025 – Jun 2025</span></div>
+    <div class="sub">UW AI-Robotics course · poster</div>
+<div>Quantified surprise from changes in CUT3R's persistent state (L∞ + EMA adaptive threshold); detected six key events on driving data. Extended with VLM-based annotation.</div>
+<div class="ln"><a href="https://drive.google.com/file/d/1ESugcYEDNkqD54L0XWSwK0RDFc5sPoZV/view?usp=share_link" target="_blank" rel="noopener">[Poster]</a> <a href="https://www.notion.so/VLM-Augmented-Cognitive-Surprise-Measurement-in-3D-Environments-Addressing-the-Ground-Truth-Challen-2b496aaa2a708040b3f5c1cd92f476ba?source=copy_link" target="_blank" rel="noopener">[Notes]</a></div>
+</div>
+<details class="more"><summary>Show 6 more projects</summary>
+<div class="ent prj"><div class="r"><b>Vision-Based Interior Designer</b><span class="d">Dec 2024 – Feb 2025</span></div>
+    <div class="sub">AIKU</div>
+<div>DreamGaussian, Instant-NGP, Marigold depth → mesh; GAN-based restyling of multi-view captures before 3D reconstruction.</div>
+<div class="ln"><a href="https://github.com/mlnha/Vision-Based-Interior-Designer" target="_blank" rel="noopener">[Code]</a></div>
+</div>
+<div class="ent prj"><div class="r"><b>Predictive Modelling for Online Ad Click Behaviour</b><span class="d">Dec 2024 – Jan 2025</span></div>
+    <div class="sub">ML course</div>
+<div>Logistic regression, decision trees and random forests on one-hot encoded ad data.</div>
+<div class="ln"><a href="https://github.com/mlnha/IWC426-Prediction-Model-Project.git" target="_blank" rel="noopener">[Code]</a></div>
+</div>
+<div class="ent prj"><div class="r"><b>Cafe Recommendation System</b><span class="d">Sep 2024 – Dec 2024</span></div>
+    <div class="sub">AIKU</div>
+<div>Crawled cafe reviews/images; image classifier + prompt engineering for recommendation.</div>
+<div class="ln"><a href="https://github.com/mlnha/24-2-cafe-rec" target="_blank" rel="noopener">[Code]</a></div>
+</div>
+<div class="ent prj"><div class="r"><b>Sketch-based Fashion Item Retrieval (FashionSBIR)</b><span class="d">Jun 2024 – Aug 2024</span></div>
+    <div class="sub">AIKU</div>
+<div>CLIP image/sketch/text embeddings with contrastive metric learning.</div>
+<div class="ln"><a href="https://github.com/mlnha/FashionSBIR" target="_blank" rel="noopener">[Code]</a></div>
+</div>
+<div class="ent prj"><div class="r"><b>Technical Science Expert QA Model</b><span class="d">Mar 2024 – May 2024</span></div>
+    <div class="sub">NLP course</div>
+<div>BERT / Longformer / BART QA on domain documents converted to SQuAD format.</div>
+<div class="ln"></div>
+</div>
+<div class="ent prj"><div class="r"><b>Korean Sign Language Translator</b><span class="d">Mar 2024 – Jun 2024</span></div>
+    <div class="sub">CV course</div>
+<div>ViViT-based real-time translator with MediaPipe pose overlays; 87.0% top-1 on validation.</div>
+<div class="ln"><a href="https://github.com/mlnha/24-1-sign-language-translation" target="_blank" rel="noopener">[Code]</a></div>
+</div>
+</details>
+  <h2 id="education">Education</h2>
+  <div class="tline"><div class="ent now"><span class="logo"><img src="logos/kaistai_mark.png" alt="KAIST"></span><div class="r"><b><a href="https://gsai.kaist.ac.kr/">KAIST AI</a></b><span class="d">Sep 2026 – Present</span></div>
+<div>M.S. student</div>
+<div class="sub"><a href="https://alinlab.kaist.ac.kr/index.html">ALIN Lab</a> · Advisor: Prof. Jinwoo Shin</div>
+</div>
+<div class="ent"><span class="logo"><img src="logos/ku.svg" alt="Korea University"></span><div class="r"><b><a href="https://www.korea.ac.kr/sites/ko/index.do">Korea University</a></b><span class="d">Mar 2022 – Feb 2026</span></div>
+<div>B.S. in Computer Science and Engineering</div>
+<div class="sub"></div>
+</div>
+<div class="ent"><span class="logo"><img src="logos/uw.svg" alt="University of Washington"></span><div class="r"><b><a href="https://www.washington.edu/">University of Washington</a></b><span class="d">Mar 2025 – Jun 2025</span></div>
+<div>Exchange Student, Computer Science and Engineering</div>
+<div class="sub">Autonomous Robotics, AI-Robotics, Robotics Colloquium</div>
+</div>
+</div>
+  <h2 id="experience">Experience</h2>
+  <div class="tline"><div class="ent"><span class="logo"><img src="logos/kaistai_mark.png" alt="KAIST"></span><div class="r"><b><a href="https://alinlab.kaist.ac.kr/index.html">KAIST, ALIN Lab</a></b><span class="d">Mar 2026 – Aug 2026</span></div>
+    <div><i>Research Intern</i> · Advisor: Prof. Jinwoo Shin</div>
+</div>
+<div class="ent"><span class="logo"><img src="logos/kist_mark.png" alt="KIST"></span><div class="r"><b><a href="https://www.kist.re.kr/ko/research/advanced-materials-humanoidgreeting.do">KIST, Humanoid Research Center</a></b><span class="d">Sep 2025 – Dec 2025, Mar 2026 – Aug 2026</span></div>
+    <div><i>Research Intern</i> · Advisor: Dr. Jung-Min Park</div>
+</div>
+<div class="ent"><span class="logo"><img src="logos/uw.svg" alt="University of Washington"></span><div class="r"><b><a href="https://personalrobotics.cs.washington.edu">University of Washington, Personal Robotics Lab</a></b><span class="d">Mar 2025 – Jan 2026</span></div>
+    <div><i>Undergraduate Researcher</i> · Advisor: Prof. <a href="https://goodrobot.ai">Siddhartha Srinivasa</a></div>
+</div>
+<div class="ent"><span class="logo"><img src="logos/ku.svg" alt="Korea University"></span><div class="r"><b><a href="https://kuaicv.com">Korea University, Computer Vision Lab</a></b><span class="d">Jul 2024 – Dec 2024</span></div>
+    <div><i>Undergraduate Researcher</i> · Advisor: Prof. Sangpil Kim</div>
+</div>
+<div class="ent"><span class="logo"><img src="logos/ku.svg" alt="Korea University"></span><div class="r"><b>Korea University, Hypermedia Lab</b><span class="d">Jan 2023 – Jul 2024</span></div>
+    <div><i>Undergraduate Researcher</i> · Advisor: Prof. Seongbin Park</div>
+</div>
+</div>
+  <h2>Skills</h2>
+  <ul><li><b>Languages</b>: Python, C, C++, SQL, HTML</li>
+<li><b>Frameworks</b>: PyTorch, TensorFlow, OpenCV, NumPy, SciPy, ROS</li>
+<li><b>Tools</b>: Git, Linux, Unity, Hugging Face, Jupyter</li>
+<li><b>English</b>: TOEFL iBT 105 (Mar 2025) <a href="https://drive.google.com/file/d/14qUFpnN5Si8Z-JDjlLA5oifSjjT-lRVw/view?usp=share_link">[score]</a></li>
+</ul>
+</main>
+<footer>Last updated: October 2026</footer>
+</div>
+</body></html>

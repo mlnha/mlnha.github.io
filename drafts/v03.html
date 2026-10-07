@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minha Lee — v03</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--text:#000;--muted:#555;--link:#1772d0;--hover:#f09228;--hl:#ffffd0;--bg:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Lato,Verdana,Helvetica,sans-serif}
+a{color:var(--link);text-decoration:none}a:hover{color:var(--hover)}
+.wrap{max-width:800px;margin:0 auto;padding:24px 16px}
+table{width:100%;border-collapse:separate;border-spacing:0}
+td{vertical-align:middle;padding:16px 20px}
+.intro td:first-child{width:63%}
+.name{text-align:center;font-size:32px;margin:0 0 16px}
+.intro p{margin:0 0 14px}
+.links{text-align:center}
+.avatar{width:100%;max-width:240px;aspect-ratio:1;border-radius:50%;margin:auto;background:radial-gradient(circle at 35% 30%,#f2f2f2,#c9c9c9);display:grid;place-items:center;font-size:56px;font-weight:700;color:#888}
+h2{font-size:22px;font-weight:400;margin:0}
+.sec td{padding:20px 20px 8px}
+.sec p{margin:6px 0 0}
+.row td{padding:16px 20px}
+.row td.th{width:200px}
+.row.hl{background:var(--hl)}
+.thumb{width:160px;height:120px;border-radius:4px;display:grid;place-items:center;text-align:center;font-size:13px;font-weight:700;color:#fff;padding:8px;background:linear-gradient(135deg,#2c3e50,#4ca1af)}
+.thumb.b{background:linear-gradient(135deg,#614385,#516395)}
+.thumb.c{background:linear-gradient(135deg,#c06c84,#6c5b7b)}
+.thumb.d{background:linear-gradient(135deg,#134e5e,#71b280)}
+.papertitle{font-weight:700}
+.row p{margin:6px 0 0}
+.small{font-size:13.5px;color:var(--muted)}
+.list td{padding:6px 20px}
+.list .d{color:var(--muted);white-space:nowrap;text-align:right;width:180px}
+.foot{text-align:right;font-size:12px;color:#888;padding:24px 20px}
+@media(max-width:640px){
+  .intro td{display:block;width:100%!important}.intro tr{display:flex;flex-direction:column-reverse}
+  .avatar{max-width:160px}
+  .row td{display:block;padding:12px 8px}.row td.th{width:auto}.thumb{width:100%;height:110px}
+  .list td{display:block;padding:2px 8px}.list .d{text-align:left;width:auto}.list tr{display:block;margin-bottom:10px}
+  td{padding:12px 8px}
+}
+</style>
+</head>
+<body>
+<script src="data.js"></script>
+<div id="app"></div>
+<script>
+const c = CV;
+const sl = (l) => l.map(x => `<a href="${x.url}" target="_blank">${x.label.toLowerCase()}</a>`).join(" / ");
+const th = ["", "b", "c", "d"];
+const research = [
+  ...c.publications.map(p => ({ hl: true, thumb: p.venue, title: p.title, line2: p.authors, line3: `<em>${p.venueFull}</em>, ${p.year}${p.note ? " <b>(" + p.note + ")</b>" : ""}`, links: p.links, desc: "" })),
+  ...c.projects.filter(p => p.selected).map(p => ({ hl: true, thumb: p.tags.join(" · "), title: p.title, line2: `<b>${c.name}</b> · ${p.context}`, line3: `<em>${p.date}</em>`, links: p.links, desc: p.desc })),
+  ...c.presentations.map(p => ({ hl: false, thumb: p.venue, title: p.title, line2: p.authors, line3: `<em>${p.venueFull}</em>`, links: p.links, desc: "" })),
+];
+document.getElementById("app").innerHTML = `
+<div class="wrap">
+<table class="intro"><tr>
+  <td>
+    <p class="name">${c.name}</p>
+    <p>${c.bio}</p>
+    <p>${c.current}</p>
+    <p class="links"><a href="${c.links.email}">Email</a> &nbsp;/&nbsp; <a href="${c.links.cv}" target="_blank">CV</a> &nbsp;/&nbsp; <a href="${c.links.github}" target="_blank">GitHub</a> &nbsp;/&nbsp; <a href="${c.links.linkedin}" target="_blank">LinkedIn</a></p>
+  </td>
+  <td>${avatarHTML()}</td>
+</tr></table>
+
+<table class="sec"><tr><td><h2>Research</h2>
+  <p>I'm interested in ${c.interests.map(i => i.title.toLowerCase()).join(", ").replace(/, ([^,]*)$/, ", and $1")}. ${c.interests[1].desc} Highlighted entries are representative.</p></td></tr></table>
+<table>${research.map((r, i) => `<tr class="row ${r.hl ? "hl" : ""}">
+  <td class="th"><div class="thumb ${th[i % 4]}">${r.thumb}</div></td>
+  <td><span class="papertitle">${r.title}</span><br>${r.line2}<br>${r.line3}<br>${sl(r.links)}${r.desc ? `<p>${r.desc}</p>` : ""}</td></tr>`).join("")}
+</table>
+
+<table class="sec"><tr><td><h2>Experience</h2></td></tr></table>
+<table>${c.experience.map((x, i) => `<tr class="row">
+  <td class="th"><div class="thumb ${th[(i + 2) % 4]}">${x.org}</div></td>
+  <td><span class="papertitle">${x.url ? `<a href="${x.url}" target="_blank">${x.lab}, ${x.org}</a>` : `${x.lab}, ${x.org}`}</span><br>${x.role} · Advisor: ${x.advisor}<br><em>${x.date} · ${x.place}</em><p>${x.bullets.join(" ")}</p></td></tr>`).join("")}
+</table>
+
+<table class="sec"><tr><td><h2>Other Projects</h2></td></tr></table>
+<table class="list">${c.projects.filter(p => !p.selected).map(p => `<tr><td><b>${p.title}</b> ${p.links.length ? "· " + sl(p.links) : ""}<br><span class="small">${p.desc}</span></td><td class="d small">${p.date}</td></tr>`).join("")}</table>
+
+<table class="sec"><tr><td><h2>Education</h2></td></tr></table>
+<table class="list">${c.education.map(e => `<tr><td><a href="${e.url}" target="_blank"><b>${e.school}</b></a>, ${e.degree}<br><span class="small">${e.detail}</span></td><td class="d small">${e.date}</td></tr>`).join("")}</table>
+
+<table class="sec"><tr><td><h2>Skills &amp; Activities</h2></td></tr></table>
+<table class="list">${c.skills.map(s => `<tr><td><b>${s.k}</b>: ${s.v}</td><td></td></tr>`).join("")}
+${c.activities.map(a => `<tr><td><a href="${a.url}" target="_blank"><b>${a.name}</b></a>, ${a.desc}</td><td class="d small">${a.date}</td></tr>`).join("")}</table>
+
+<div class="foot">Design inspired by Jon Barron's template · Last updated ${c.updated}</div>
+</div>`;
+</script>
+</body>
+</html>

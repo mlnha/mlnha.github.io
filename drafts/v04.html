@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minha Lee — v04</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{--text:#1f2937;--muted:#6b7280;--line:#e5e7eb;--side:#f5f6f8;--accent:#1e3a8a;--accent-soft:#e0e7ff;--bg:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--text);background:var(--bg);font-size:15px;line-height:1.65}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.layout{display:grid;grid-template-columns:280px 1fr;min-height:100vh}
+aside{background:var(--side);border-right:1px solid var(--line)}
+.side{position:sticky;top:0;padding:40px 28px;height:100vh;overflow:auto;display:flex;flex-direction:column;gap:14px}
+.avatar{width:132px;height:132px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#3b82f6);color:#fff;display:grid;place-items:center;font-size:42px;font-weight:700;border:4px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.side h1{font-size:24px;font-weight:700;line-height:1.2}
+.role{color:var(--muted);font-size:14px}
+.loc{font-size:13.5px;color:var(--muted)}.loc i{width:16px}
+.icons{display:flex;gap:14px;font-size:19px}.icons a{color:#374151}.icons a:hover{color:var(--accent)}
+.cvbtn{display:inline-block;background:var(--accent);color:#fff;padding:7px 16px;border-radius:6px;font-weight:600;font-size:14px;width:max-content}
+.cvbtn:hover{text-decoration:none;opacity:.9}
+.snav{display:flex;flex-direction:column;gap:2px;margin-top:10px;border-top:1px solid var(--line);padding-top:14px}
+.snav a{color:var(--muted);font-size:14px;padding:4px 10px;border-radius:5px}
+.snav a:hover,.snav a.on{background:var(--accent-soft);color:var(--accent);text-decoration:none}
+main{padding:48px 56px;max-width:860px}
+section{margin-bottom:48px;scroll-margin-top:24px}
+h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.chip{background:var(--accent-soft);color:var(--accent);font-size:12.5px;font-weight:500;padding:3px 10px;border-radius:99px}
+.card{border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:12px}
+.card h3{font-size:15.5px;font-weight:600;line-height:1.4}
+.meta{color:var(--muted);font-size:13.5px}
+.venue{display:inline-block;background:var(--accent);color:#fff;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:4px;margin-right:6px}
+.btns a{display:inline-block;font-size:12.5px;border:1px solid var(--line);border-radius:5px;padding:1px 9px;margin:6px 6px 0 0;color:var(--text)}
+.btns a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.tl{border-left:2px solid var(--line);padding-left:20px;margin-left:4px}
+.tl .it{position:relative;margin-bottom:22px}
+.tl .it::before{content:"";position:absolute;left:-27px;top:7px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--accent)}
+.tl .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tl ul{padding-left:18px;margin-top:4px}.tl li{margin:2px 0}
+.news li{list-style:none;display:grid;grid-template-columns:80px 1fr;gap:12px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.news .d{color:var(--muted);font-size:13.5px;font-weight:500}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid .card{margin:0}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:6px 14px}.kv b{font-weight:600}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr}
+  aside{border-right:0;border-bottom:1px solid var(--line)}
+  .side{position:static;height:auto;padding:24px 16px;display:grid;grid-template-columns:auto 1fr;column-gap:16px;row-gap:8px;align-items:center}
+  .avatar{width:84px;height:84px;font-size:28px;grid-row:span 3}
+  .icons,.cvbtn,.loc{grid-column:2}
+  .snav{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;margin-top:4px;padding-top:10px}
+  main{padding:28px 16px}
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<script src="data.js"></script>
+<div id="app"></div>
+<script>
+const c = CV;
+const btn = (l) => `<div class="btns">${l.map(x => `<a href="${x.url}" target="_blank">${x.label}</a>`).join("")}</div>`;
+const secs = [["about","About"],["news","News"],["publications","Publications"],["experience","Experience"],["projects","Projects"],["education","Education"],["skills","Skills"]];
+document.getElementById("app").innerHTML = `
+<div class="layout">
+<aside><div class="side">
+  ${avatarHTML()}
+  <div><h1>${c.name}</h1><div class="role">Research Intern · KAIST & KIST</div></div>
+  <div class="loc"><i class="fas fa-location-dot"></i> Seoul, Korea</div>
+  <div class="icons">
+    <a href="${c.links.email}" title="Email"><i class="fas fa-envelope"></i></a>
+    <a href="${c.links.github}" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+    <a href="${c.links.linkedin}" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+  </div>
+  <a class="cvbtn" href="${c.links.cv}" target="_blank"><i class="fas fa-file-arrow-down"></i> Download CV</a>
+  <nav class="snav">${secs.map(([id, t]) => `<a href="#${id}">${t}</a>`).join("")}</nav>
+</div></aside>
+<main>
+  <section id="about"><h2>About</h2>
+    <p>${c.bio}</p><p style="margin-top:10px">${c.current}</p>
+    <div class="chips">${c.keywords.map(k => `<span class="chip">${k}</span>`).join("")}</div>
+    <div class="grid">${c.interests.map(i => `<div class="card"><h3>${i.title}</h3><div class="meta">${i.desc}</div></div>`).join("")}</div>
+  </section>
+  <section id="news"><h2>News</h2>
+    <ul class="news">${c.news.map(n => `<li><span class="d">${n.date}</span><span>${n.text}</span></li>`).join("")}</ul>
+  </section>
+  <section id="publications"><h2>Publications &amp; Presentations</h2>
+    ${[...c.publications, ...c.presentations].map(p => `<div class="card"><span class="venue">${p.venue}</span><h3 style="display:inline">${p.title}</h3>
+      <div style="margin-top:4px">${p.authors}</div><div class="meta">${p.venueFull}${p.note ? " · " + p.note : ""}</div>${btn(p.links)}</div>`).join("")}
+  </section>
+  <section id="experience"><h2>Experience</h2>
+    <div class="tl">${c.experience.map(x => `<div class="it"><div class="top"><b>${x.url ? `<a href="${x.url}" target="_blank">${x.lab}</a>` : x.lab}, ${x.org}</b><span class="meta">${x.date}</span></div>
+      <div class="meta">${x.role} · Advisor: ${x.advisor}</div><ul>${x.bullets.map(b => `<li>${b}</li>`).join("")}</ul></div>`).join("")}</div>
+  </section>
+  <section id="projects"><h2>Projects</h2>
+    <div class="grid">${c.projects.map(p => `<div class="card" ${p.selected ? 'style="border-color:var(--accent)"' : ""}>
+      <div class="meta">${p.date} · ${p.context}${p.selected ? ' · <b style="color:var(--accent)">Selected</b>' : ""}</div>
+      <h3>${p.title}</h3><div class="meta" style="color:var(--text);margin-top:4px">${p.desc}</div>${btn(p.links)}</div>`).join("")}</div>
+  </section>
+  <section id="education"><h2>Education</h2>
+    <div class="tl">${c.education.map(e => `<div class="it"><div class="top"><b><a href="${e.url}" target="_blank">${e.school}</a></b><span class="meta">${e.date}</span></div><div>${e.degree}</div><div class="meta">${e.detail}</div></div>`).join("")}</div>
+  </section>
+  <section id="skills"><h2>Skills &amp; Activities</h2>
+    <div class="kv">${c.skills.map(s => `<b>${s.k}</b><span>${s.v}</span>`).join("")}</div>
+    <div class="kv" style="margin-top:18px">${c.activities.map(a => `<b><a href="${a.url}" target="_blank">${a.name}</a></b><span>${a.desc} <span class="meta">· ${a.date}</span></span>`).join("")}</div>
+  </section>
+  <footer>Last updated ${c.updated}</footer>
+</main>
+</div>`;
+// highlight current section in sidebar
+const links = [...document.querySelectorAll(".snav a")];
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-40% 0px -55% 0px" });
+document.querySelectorAll("main section").forEach(s => io.observe(s));
+</script>
+</body>
+</html>

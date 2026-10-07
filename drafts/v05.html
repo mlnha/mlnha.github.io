@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minha Lee — v05</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbfaf7;--text:#2a2723;--muted:#8a8378;--line:#e4dfd5;--link:#8b3a2b}
+@media(prefers-color-scheme:dark){:root{--bg:#1b1a18;--text:#e9e4da;--muted:#9a9184;--line:#3a3631;--link:#e0a189}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:19px/1.6 "EB Garamond",Georgia,serif;-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-decoration:none;border-bottom:1px solid transparent}a:hover{border-bottom-color:var(--link)}
+.page{max-width:920px;margin:0 auto;padding:88px 24px 64px}
+header{display:grid;grid-template-columns:160px 1fr;gap:0 40px;align-items:end;margin-bottom:72px}
+.avatar{width:120px;height:150px;background:var(--line);display:grid;place-items:center;font-size:40px;font-style:italic;color:var(--muted);justify-self:end}
+h1{font-weight:400;font-size:56px;line-height:1;letter-spacing:-.01em}
+.sub{color:var(--muted);font-style:italic;margin-top:10px;font-size:20px}
+.contacts{margin-top:14px;font-size:16px;font-variant:small-caps;letter-spacing:.06em}
+.contacts a{margin-right:18px}
+.blk{display:grid;grid-template-columns:160px 1fr;gap:0 40px;padding:28px 0;border-top:1px solid var(--line)}
+.lbl{font-variant:small-caps;letter-spacing:.12em;color:var(--muted);font-size:17px;text-align:right;padding-top:2px}
+p+p{margin-top:12px}
+.ent{display:grid;grid-template-columns:1fr auto;gap:0 20px;margin-bottom:18px}
+.ent:last-child{margin-bottom:0}
+.d{font-style:italic;color:var(--muted);text-align:right;white-space:nowrap;font-size:17px}
+.ent .body{grid-column:1/-1}
+.t{font-weight:500}
+.m{color:var(--muted);font-size:17px}
+.ent ul{list-style:none;margin-top:4px}
+.ent li{padding-left:18px;position:relative;font-size:17.5px}
+.ent li::before{content:"–";position:absolute;left:0;color:var(--muted)}
+.int dt{font-style:italic}.int dd{margin:0 0 10px;font-size:17.5px}
+.links a{font-variant:small-caps;letter-spacing:.05em;margin-right:12px;font-size:16px}
+footer{border-top:1px solid var(--line);padding-top:24px;color:var(--muted);font-style:italic;font-size:15px;text-align:center}
+@media(max-width:700px){
+  .page{padding:48px 16px}
+  header,.blk{grid-template-columns:1fr;gap:10px}
+  .avatar{justify-self:start;width:96px;height:120px;margin-bottom:12px}
+  h1{font-size:42px}
+  .lbl{text-align:left}
+  .ent{grid-template-columns:1fr}.d{text-align:left;white-space:normal}
+}
+</style>
+</head>
+<body>
+<script src="data.js"></script>
+<div id="app"></div>
+<script>
+const c = CV;
+const lk = (l) => l.length ? `<div class="links">${l.map(x => `<a href="${x.url}" target="_blank">${x.label}</a>`).join("")}</div>` : "";
+const blk = (label, html) => `<div class="blk"><div class="lbl">${label}</div><div>${html}</div></div>`;
+document.getElementById("app").innerHTML = `
+<div class="page">
+<header>
+  ${avatarHTML()}
+  <div><h1>${c.name}</h1>
+    <div class="sub">${c.tagline}</div>
+    <div class="contacts"><a href="${c.links.email}">email</a><a href="${c.links.cv}" target="_blank">curriculum vitæ</a><a href="${c.links.github}" target="_blank">github</a><a href="${c.links.linkedin}" target="_blank">linkedin</a></div>
+  </div>
+</header>
+${blk("about", `<p>${c.bio}</p><p>${c.current}</p>`)}
+${blk("interests", `<dl class="int">${c.interests.map(i => `<dt>${i.title}</dt><dd>${i.desc}</dd>`).join("")}</dl>`)}
+${blk("news", c.news.map(n => `<div class="ent"><div>${n.text}</div><div class="d">${n.date}</div></div>`).join(""))}
+${blk("publications", c.publications.map(p => `<div class="ent"><div class="body"><div class="t">${p.title}</div><div>${p.authors}</div><div class="m"><i>${p.venueFull}</i>, ${p.year}${p.note ? ". " + p.note + "." : ""}</div>${lk(p.links)}</div></div>`).join(""))}
+${blk("talks", c.presentations.map(p => `<div class="ent"><div class="body"><div class="t">${p.title}</div><div>${p.authors}</div><div class="m"><i>${p.venueFull}</i></div>${lk(p.links)}</div></div>`).join(""))}
+${blk("research", c.experience.map(x => `<div class="ent"><div class="t">${x.url ? `<a href="${x.url}" target="_blank">${x.lab}</a>` : x.lab}, ${x.org}</div><div class="d">${x.date}</div>
+  <div class="body"><div class="m">${x.role}, with ${x.advisor}</div><ul>${x.bullets.map(b => `<li>${b}</li>`).join("")}</ul></div></div>`).join(""))}
+${blk("projects", c.projects.map(p => `<div class="ent"><div class="t">${p.title}</div><div class="d">${p.date}</div>
+  <div class="body"><div class="m">${p.context}</div><div style="font-size:17.5px">${p.desc}</div>${lk(p.links)}</div></div>`).join(""))}
+${blk("education", c.education.map(e => `<div class="ent"><div class="t"><a href="${e.url}" target="_blank">${e.school}</a></div><div class="d">${e.date}</div><div class="body"><div>${e.degree}</div><div class="m">${e.detail}</div></div></div>`).join(""))}
+${blk("skills", c.skills.map(s => `<div style="font-size:17.5px"><i>${s.k}.</i> ${s.v}</div>`).join(""))}
+${blk("activities", c.activities.map(a => `<div class="ent"><div><a href="${a.url}" target="_blank">${a.name}</a>, ${a.desc}</div><div class="d">${a.date}</div></div>`).join(""))}
+<footer>Last revised ${c.updated}</footer>
+</div>`;
+</script>
+</body>
+</html>

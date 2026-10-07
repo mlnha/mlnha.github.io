@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minha Lee — v01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{--text:#222;--muted:#6b6b6b;--line:#e3e3e3;--link:#1a5fb4;--bg:#fff;--nav:#fafafa}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{font-family:"Open Sans",system-ui,sans-serif;color:var(--text);background:var(--bg);line-height:1.65;font-size:15.5px}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+nav{position:sticky;top:0;background:var(--nav);border-bottom:1px solid var(--line);z-index:10}
+nav .in{max-width:760px;margin:auto;padding:0 16px;display:flex;justify-content:space-between;align-items:center;height:52px}
+nav .brand{font-weight:700;color:var(--text)}
+nav ul{display:flex;gap:20px;list-style:none;font-size:14px}
+nav ul a{color:var(--muted)}nav ul a:hover{color:var(--text);text-decoration:none}
+main{max-width:760px;margin:auto;padding:40px 16px}
+.hero{text-align:center;margin-bottom:28px}
+.avatar{width:150px;height:150px;border-radius:50%;margin:0 auto 18px;background:linear-gradient(135deg,#e8e8e8,#cfcfcf);display:grid;place-items:center;font-size:44px;font-weight:700;color:#888;letter-spacing:2px}
+.hero h1{font-size:32px;font-weight:700}
+.hero .aff{color:var(--muted);margin:4px 0 14px}
+.icons{display:flex;justify-content:center;gap:18px;font-size:20px}
+.icons a{color:#444}.icons a:hover{color:var(--link)}
+.icons .cv{font-size:14px;font-weight:700;border:1.5px solid #444;border-radius:4px;padding:1px 8px;line-height:24px}
+section{margin-top:36px}
+h2{font-size:22px;font-weight:700;padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:16px}
+h3{font-size:16px;margin:18px 0 6px}
+ul.b{padding-left:20px}ul.b li{margin:4px 0}
+.news li{list-style:none;display:flex;gap:14px;margin:6px 0}
+.news .d{color:var(--muted);min-width:76px;font-size:14px;padding-top:1px}
+.pub{margin-bottom:14px}.pub .t{font-weight:600}
+.pub .v{font-style:italic;color:var(--muted)}
+.item{margin-bottom:18px}
+.row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.row .d{color:var(--muted);font-size:14px;white-space:nowrap}
+.sub{color:var(--muted);font-size:14px}
+.item ul{padding-left:20px;margin-top:4px}.item li{margin:2px 0}
+.tag{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:0 6px;margin-right:4px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:40px 16px;border-top:1px solid var(--line);margin-top:40px}
+@media(max-width:640px){nav ul{gap:12px;font-size:13px}nav .brand{display:none}nav .in{justify-content:center}.row .d{white-space:normal}}
+</style>
+</head>
+<body>
+<script src="data.js"></script>
+<div id="app"></div>
+<script>
+const c = CV;
+const br = (l) => l.map(x => `<a href="${x.url}" target="_blank">[${x.label}]</a>`).join(" ");
+document.getElementById("app").innerHTML = `
+<nav><div class="in"><a class="brand" href="#">${c.name}</a><ul>
+  <li><a href="#about">About</a></li><li><a href="#news">News</a></li><li><a href="#publications">Publications</a></li>
+  <li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li></ul></div></nav>
+<main>
+  <div class="hero" id="about">
+    ${avatarHTML()}
+    <h1>${c.name}</h1>
+    <div class="aff">B.S. CSE, Korea University · Research Intern, KAIST & KIST</div>
+    <div class="icons">
+      <a href="${c.links.email}" title="Email"><i class="fas fa-envelope"></i></a>
+      <a href="${c.links.github}" title="GitHub"><i class="fab fa-github"></i></a>
+      <a href="${c.links.linkedin}" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+      <a class="cv" href="${c.links.cv}" target="_blank">CV</a>
+    </div>
+  </div>
+  <section><h2>About</h2>
+    <p>${c.bio}</p><p style="margin-top:10px">${c.current}</p>
+    <h3>Research Interests</h3>
+    <ul class="b">${c.interests.map(i => `<li><b>${i.title}</b>: ${i.desc}</li>`).join("")}</ul>
+  </section>
+  <section id="news"><h2>News</h2>
+    <ul class="news">${c.news.map(n => `<li><span class="d">${n.date}</span><span>${n.text}</span></li>`).join("")}</ul>
+  </section>
+  <section id="publications"><h2>Publications</h2>
+    ${c.publications.map(p => `<div class="pub"><div class="t">${p.title}</div><div>${p.authors}</div>
+      <div><span class="v">${p.venueFull}</span>, ${p.year}${p.note ? ` (${p.note})` : ""} ${br(p.links)}</div></div>`).join("")}
+    <h3>Presentations</h3>
+    ${c.presentations.map(p => `<div class="pub"><div class="t">${p.title}</div><div>${p.authors}</div>
+      <div><span class="v">${p.venueFull}</span> ${br(p.links)}</div></div>`).join("")}
+  </section>
+  <section id="education"><h2>Education</h2>
+    ${c.education.map(e => `<div class="item"><div class="row"><b><a href="${e.url}" style="color:inherit">${e.school}</a></b><span class="d">${e.date}</span></div>
+      <div>${e.degree}</div><div class="sub">${e.detail}</div></div>`).join("")}
+  </section>
+  <section id="experience"><h2>Experience</h2>
+    ${c.experience.map(x => `<div class="item"><div class="row"><b>${x.url ? `<a href="${x.url}" style="color:inherit">${x.lab}, ${x.org}</a>` : `${x.lab}, ${x.org}`}</b><span class="d">${x.date}</span></div>
+      <div class="sub">${x.role} · Advisor: ${x.advisor} · ${x.place}</div>
+      <ul>${x.bullets.map(b => `<li>${b}</li>`).join("")}</ul></div>`).join("")}
+  </section>
+  <section id="projects"><h2>Projects</h2>
+    ${c.projects.map(p => `<div class="item"><div class="row"><b>${p.selected ? "★ " : ""}${p.title}</b><span class="d">${p.date}</span></div>
+      <div class="sub">${p.context} ${br(p.links)}</div><div>${p.desc}</div>
+      <div style="margin-top:4px">${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div></div>`).join("")}
+  </section>
+  <section id="skills"><h2>Skills</h2>
+    <ul class="b">${c.skills.map(s => `<li><b>${s.k}:</b> ${s.v}</li>`).join("")}</ul>
+  </section>
+  <section><h2>Activities</h2>
+    ${c.activities.map(a => `<div class="row" style="margin:4px 0"><span><a href="${a.url}"><b>${a.name}</b></a> — ${a.desc}</span><span class="d" style="color:var(--muted);font-size:14px">${a.date}</span></div>`).join("")}
+  </section>
+</main>
+<footer>© ${c.name} · Last updated ${c.updated}</footer>`;
+</script>
+</body>
+</html>
