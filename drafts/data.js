@@ -19,7 +19,7 @@ window.CV = {
     the <a href="https://www.washington.edu/">University of Washington</a>, <a href="https://www.kist.re.kr/">KIST</a>,
     and <a href="https://alinlab.kaist.ac.kr/index.html">KAIST</a>.`,
   current: `Currently, I am an M.S. student at <a href="https://alinlab.kaist.ac.kr/index.html">KAIST ALIN Lab</a>, advised by Prof. Jinwoo Shin.`,
-  keywords: ["Computer Vision", "3D Vision", "Robotics", "World Model", "Deep Learning"],
+  keywords: ["Computer Vision", "3D Vision", "Robotics", "World Model"],
   interests: [
     { title: "Robust 3D Reconstruction", desc: "Methods that maintain reconstruction quality under occlusion, noise, and incomplete observations." },
     { title: "World Model Construction", desc: "Object-centric and scene-level world models from accurate 3D reconstructions, enabling robots to understand, predict, simulate, and plan." },
